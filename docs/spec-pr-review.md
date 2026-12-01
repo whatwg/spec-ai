@@ -22,9 +22,11 @@ without your yes.
    become commits.
 5. Once nothing is left open, an editorial pass fixes wording, markup, and style, and checks that
    none of it changes behavior. If you leave something open, it waits for that.
-6. The agent drafts a short status comment for the PR, which you can edit. It asks before each
-   push and post, saying what goes where. The comment ends with a collapsed "Reviewed commits"
-   line, so the next review (yours, or another editor's) knows what's already covered.
+6. The agent drafts a short status comment for the PR, collapsed under "AI feedback (N new
+   items)", and asks for edits ("ok" for none). Then it asks to post, and you can reply with your
+   own words to put above it, "post", or "cancel". It asks before each push and post, saying what
+   goes where. The comment ends with a collapsed "Reviewed commits" line, so the next review
+   (yours, or another editor's) knows what's already covered.
 
 Item IDs stay the same across reviews and reviewers, so "Q1" on the thread keeps meaning the same
 question.

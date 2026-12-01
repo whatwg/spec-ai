@@ -53,7 +53,17 @@ user. If a push fails, post nothing, and say which branches were pushed.
 Comments go on spec PRs only, never on wpt PRs, as a regular PR comment, not a review. The
 user owns the comment:
 
-- Draft it, show it, and let the user edit it or add to it. Post their final text unchanged.
+- Draft it, show it, and ask for edits, e.g. "Edits? (`ok` if none)". Apply them, show the
+  result, and ask again until `ok`. Hold words in a reply that are for the top of the comment
+  for the next step, and ask when it's unclear whether they're an edit or for the top.
+- Then ask for commentary, which is also the post approval, e.g. "Post to #123? Reply with your
+  own words to put above the AI feedback, `post` to post as shown, or `cancel`." Show held
+  words as the commentary; their own words replace it. (Under Claude Code, ask with
+  AskUserQuestion, with "Post as shown" and "Cancel" options.) If a reply declines in any words
+  ("no", "stop", "wait"), post nothing, and ask if it could also be commentary (e.g. an answer
+  to a question on the thread). If it reads as an instruction to you rather than text for the
+  comment, post nothing: ask, or take it as an edit and go back to the edits.
+- Post their commentary and final text unchanged.
 - Right before pushing or posting anything that carries new IDs, refetch the thread. If IDs
   were posted since you numbered your new items, renumber them after the highest, with their
   branches and the trailers of your unpushed commits, and ask again with the change shown.
@@ -67,10 +77,17 @@ user owns the comment:
   edit it (`gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id>`). Otherwise, or for
   new items that need people's attention, post a new comment.
 
-Content: a short status update, then what needs input. If a fix isn't on the spec or wpt PR
+Content: the user's commentary, if any, then everything you drafted in one
+`<details><summary>AI feedback (<N> new items)</summary>`, closed at the very end, after the
+"Reviewed commits" `<details>`. N counts the defects and questions first raised in this review
+("1 new item", "no new items"). If the user's own instructions already put the comment in a
+`<details>`, theirs replaces this one. Editing a comment keeps its commentary and N unless the
+user changes them.
+
+The draft: a short status update, then what needs input. If a fix isn't on the spec or wpt PR
 branches yet, or a question is open, the first line says which, naming each ID's kind, e.g.
 "Proposed fixes for defects D1 and D2 aren't applied yet. Option b for question Q1 isn't
-applied yet. Question Q2 is open." Put items first raised in this review at the top; items
+applied yet. Question Q2 is open." Put items first raised in this review first; items
 already raised on the thread go after them in a `<details>`, for book-keeping, each linking the
 comments that raised it. When there are both, start the new ones with "New in this review:".
 For each item:
@@ -130,8 +147,8 @@ Also:
   ```
 
   Later runs rely on this line; if the user's edit removes it, say so.
-- After a design review that found nothing, offer a comment with just "No design issues
-  found." and that `<details>`.
+- After a design review that found nothing, the AI feedback is just "No design issues found."
+  and that `<details>`.
 - In a group, see [`groups.md`](groups.md) §Posting.
 
 ## Shared infra
