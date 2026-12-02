@@ -53,9 +53,9 @@ user. If a push fails, post nothing, and say which branches were pushed.
 Comments go on spec PRs only, never on wpt PRs, as a regular PR comment, not a review. The
 user owns the comment:
 
-- Draft it, show it, and ask for edits, e.g. "Edits? (`ok` if none)". Apply them, show the
-  result, and ask again until `ok`. Hold words in a reply that are for the top of the comment
-  for the next step, and ask when it's unclear whether they're an edit or for the top.
+- Draft it, show it, and ask for edits, e.g. "Edits? (`ok` to approve the draft)". Apply them,
+  show the result, and ask again until `ok`. Hold words in a reply that are for the top of the
+  comment for the next step, and ask when it's unclear whether they're an edit or for the top.
 - Then ask for commentary, which is also the post approval, e.g. "Post to #123? Reply with your
   own words to put above the AI feedback, `post` to post as shown, or `cancel`." Show held
   words as the commentary; their own words replace it. (Under Claude Code, ask with
