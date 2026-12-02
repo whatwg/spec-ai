@@ -57,7 +57,8 @@ user owns the comment:
   show the result, and ask again until `ok`. Hold words in a reply that are for the top of the
   comment for the next step, and ask when it's unclear whether they're an edit or for the top.
 - Then ask for commentary, which is also the post approval, e.g. "Post to #123? Reply with your
-  own words to put above the AI feedback, `post` to post as shown, or `cancel`." Show held
+  own words to put above the AI feedback, `post` to post as shown, or `cancel`." Name any
+  question to the user on the thread that nobody has answered and the draft doesn't. Show held
   words as the commentary; their own words replace it. (Under Claude Code, ask with
   AskUserQuestion, with "Post as shown" and "Cancel" options.) If a reply declines in any words
   ("no", "stop", "wait"), post nothing, and ask if it could also be commentary (e.g. an answer
