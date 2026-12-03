@@ -116,8 +116,8 @@ The latest of these, and nothing else:
   ([`decisions.md`](decisions.md) §Applying);
 - a comment ending with this skill's "Reviewed at … using spec-pr-review." line
   ([`posting.md`](posting.md)), bare or in a `<details>`, possibly nested (match the line, not
-  the summary), by the user's login or a login with write access to the spec repo (the PR
-  author's only if they have it);
+  the summary), by the user's login, or by another login with write access to the spec repo
+  that isn't the PR author's;
 - the local record;
 - a decider's approving review, at the commit it was given for.
 

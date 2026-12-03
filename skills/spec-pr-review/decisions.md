@@ -43,7 +43,8 @@ only items the user has seen in this conversation's briefing or list.
   this option over the others to the message body; that records the decision.
 - With a PR, keep one commit per item, so each can be cited as `Fixed in <sha>`, and offer to
   squash related small fixes that don't need separate review into one commit with all their
-  trailers. Before a PR, they're combined at finish ([`git.md`](git.md) §Finish).
+  trailers. Before a PR, the user chooses at finish whether to combine them ([`git.md`](git.md)
+  §Finish).
 - Outcomes without a commit (keep as is, declined, deferred, dropped) go in the local record
   and, with a PR, in the next comment ([`posting.md`](posting.md)).
 - Have one fresh agent check the applied commits against the delta list (reporting only problems
