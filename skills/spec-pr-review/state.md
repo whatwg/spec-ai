@@ -24,9 +24,12 @@ same with or without a PR.
   from the PR author or a decider, or a branch with the same name in the local wpt checkout.
   Each gets its own working branch. A normative change without tests is a defect in the spec
   PR's ledger, even though its fix lands in wpt.
-- Before running any test from them, list changed files that aren't tests or test resources run
-  in the browser (`tools/`, `*.py` handlers, config), and ask: `./wpt run` executes those on
-  this machine. Files you wrote yourself don't need the ask.
+- Before any `./wpt` command (run, serve, lint) at a wpt head with commits you or the user
+  didn't write, list the changed files that run on this machine rather than in the browser:
+  `./wpt`, `tools/`, requirements, `*.py` handlers, config, and symlinks (wptserve serves their
+  targets). The `wpt` skill's `scripts/host_code.py` lists them, if it's installed. If there are
+  any, show them with what each change does and ask, and ask again whenever the head changes.
+  Likewise ask before building a spec head that changes its build files (`Makefile`, scripts).
 - If the PR's base branch is another open PR's head branch, or the PR depends on or must land
   together with another open PR, read [`groups.md`](groups.md).
 
