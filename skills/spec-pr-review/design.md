@@ -39,7 +39,8 @@ rules of `html-spec-review` that fit its lens. Point them at a clean clone ([`gi
 §Checkouts) at the PR heads, not your working clones, and start your own prototypes only after
 §4, so they can't see your work. One reviewer can take several lenses when the change is small
 or stays in one area; otherwise use one per lens. Skip lenses that don't apply. You run the
-tests and give the results to the Tests reviewer.
+tests and give the results to the Tests reviewer, and for HTML, `html-spec-review`'s
+`check_wpt_coverage.py` output too.
 
 - **Design and intent**: does it solve the issue; alternatives; consistency with the rest of the
   platform; compat and implementer status; security and privacy, including content in the
@@ -47,10 +48,14 @@ tests and give the results to the Tests reviewer.
 - **Algorithm correctness**: call sites, null and fallback paths, re-entrancy, parser contexts,
   state snapshots, variables bound only on some branches.
 - **Tests**:
-  - Run every test file where the feature is implemented, and look for harness errors and
+  - You run every test file where the feature is implemented, and look for harness errors and
     timeouts, not just failures. Run them where it isn't implemented too: subtests that pass
-    there may not be able to fail. If you can't use `./wpt run`, load the files in the browsers
-    and say so; a hand-written page checks a finding but doesn't replace running the tests.
+    there may not be able to fail. If a browser or `./wpt run` is blocked, tell the user what
+    blocks it and ask before using a substitute. If you can't use `./wpt run`, load the files in
+    the browsers and say so; a hand-written page checks a finding but doesn't replace running
+    the tests.
+  - Before calling a behavior untested, `git grep` its identifiers across all of wpt, and say
+    what you searched.
   - Every changed branch, behavior delta, or permutation specifically changed by the PR needs a
     test that can fail, and expectations follow the spec, not an engine. Don't flag missing
     permutations of edge cases or option combinations for a branch that's already covered unless a

@@ -31,6 +31,8 @@ design first, editorial once the design is settled.
   it ([`posting.md`](posting.md)). Editorial fixes are commits, not comments. Never approve a
   PR or request changes.
 - Settled decisions stay settled. Revisit one only with new evidence, as a new question.
+- Reviewer and verifier agents only read and trace. They run no browsers, tests, `./wpt`
+  commands, or builds; you do.
 
 ## Files
 
@@ -41,8 +43,19 @@ design first, editorial once the design is settled.
 - [`git.md`](git.md): before creating branches or commits, and at the end of every run.
 - [`posting.md`](posting.md): before any push, comment, or remote change.
 - [`groups.md`](groups.md): when the PR is part of a stack or group (see `state.md`).
-- For HTML spec text, `html-spec-review`; its `[design]` and `[editorial]` tags say which rules
-  each phase checks.
+- For HTML spec text, `html-spec-review` (`../html-spec-review/` from this skill's directory);
+  its `[design]` and `[editorial]` tags say which rules each phase checks.
+- For running tests, the `wpt` skill if it's installed.
+
+## Commands
+
+- Read this skill's files by absolute path, without `cd` into its directory. Name the checkout
+  in every command (`git -C <checkout>`, absolute paths): you switch between spec, wpt, and
+  clones.
+- Keep long output out of your context: write threads, build output, and test logs to files and
+  read only what you need, or have an agent pull out what matters.
+- macOS has no `timeout` (run long builds and test runs in the background instead), and its
+  `sed` has no `,+N` (use `sed -n '<a>,<b>p'`).
 
 ## Flow
 
