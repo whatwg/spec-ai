@@ -390,6 +390,7 @@ The HTML specification compiles into a **Living Standard** and a **Developer's E
 - **Attributes**:
   - Use `w-nodev` to exclude implementer-only content from Developer's Edition.
   - Do not nest `w-dev` or `w-nodev` attributes inside an ancestor already marked `w-nodev`.
+  - Dev-visible links to `<dfn>`s inside `w-nodev` content are normal, not a finding.
   - Use `subdfn` on `<span data-x="...">` when defining terms whose primary `<dfn>` is omitted with `w-nodev`.
 
 ---
@@ -475,6 +476,8 @@ Features touching parsing, security, loading, or scripting often span multiple s
 ## 14. Reviewing Web Platform Tests (WPT) & Coverage Auditing `[design]`
 
 A specification review is never complete without inspecting the accompanying Web Platform Tests (WPT). Reviewing the WPT PR diff in parallel with the spec diff is essential to catch edge cases, omitted sibling methods, and underspecified behaviors.
+
+Conformance-checker tests (content models, authoring conformance) go to `validator/validator`, not wpt's `conformance-checkers/`.
 
 ### 14.1. The Diff-to-Test Mapping (Audit Every Changed Branch)
 - **Line-by-Branch Verification**: Every algorithmic condition (`If ...`, `Otherwise, if ...`, `Switch ...`, `Assert`, `throw a ... DOMException`) introduced or modified in the spec diff must have a corresponding test case in WPT.

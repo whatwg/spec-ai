@@ -41,7 +41,8 @@ At most 3. Each round:
    commits since the previous round.
 2. **Fix.** Make a few commits grouped by kind (e.g. markup, prose, IDL formatting, stale
    notes, test style). Each message says what it fixes; spec commits are prefixed `Editorial: `.
-   Run `specfmt` where the repo uses it.
+   Run `specfmt` where the repo uses it; on someone else's PR, with `--base-branch <the head
+   you built on>`, so only your lines reflow.
 3. **Verify against B.**
    - In the spec checkout, run `python3 <skill-dir>/scripts/check_normative_invariants.py spec
      B HEAD`. Show that each reported difference is editorial.
@@ -53,6 +54,10 @@ At most 3. Each round:
      `check_normative_invariants.py wpt <before.json> <after.json>`, with a `--map` for each
      test or subtest you renamed or moved. Use a map the script suggests only if it matches a
      rename or move you made. It must report no differences.
+   - Check every note, introduction, or `domintro` sentence you added or rewrote against the
+     normative text at HEAD.
+   - For HTML, run `html-spec-review`'s `check_webidl.py` and `check_algorithms.py`; only hits
+     in changed lines count.
    - Check each commit's message against its diff ([`git.md`](git.md) §Commits).
    - Lint and build.
 
