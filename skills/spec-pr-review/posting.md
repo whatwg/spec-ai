@@ -2,8 +2,9 @@
 
 ## Approval
 
-- Every push, comment, comment edit, and remote branch deletion needs the user's yes for that
-  action: what (commits, branches, the comment text) and where (repo, branch, PR).
+- Every push, comment, comment or PR description edit, and remote branch deletion needs the
+  user's yes for that action: what (commits, branches, the comment text) and where (repo,
+  branch, PR).
 - A yes covers only what was listed when it was given. Branches or commits created later,
   another target, or changed comment text need a new yes. A "push" or "post" in the user's
   request covers only the targets and content it names.
@@ -76,6 +77,9 @@ user owns the comment:
   editorial commits pushed) and nobody has commented, reviewed, or approved since, offer to
   edit it (`gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id>`). Otherwise, or for
   new items that need people's attention, post a new comment.
+- Before editing a comment or PR description, fetch it again and apply your change to what's
+  there now, keeping others' edits and bot-managed sections. If it changed since you drafted,
+  show the difference.
 
 Content: the user's commentary, if any, then everything you drafted in one
 `<details><summary>AI feedback (<N> new items)</summary>`, closed at the very end, after the
@@ -116,8 +120,10 @@ Also:
   `[option b](<URL>)`. Commit URLs, which GitHub shortens, stay bare, except for fixes and
   options.
 - Write every SHA in full (40 characters): GitHub shows autolinked SHAs short, and a short SHA
-  can be ambiguous on GitHub. Link same-repo commits by bare SHA and other repos' commits by
-  full URL. The exception is the "Reviewed at" line below, whose wpt links show 7 characters.
+  can be ambiguous on GitHub. Take each from `git rev-parse` or the API, never by completing a
+  short one yourself, and check that each resolves before showing the draft. Link same-repo
+  commits by bare SHA and other repos' commits by full URL. The exception is the "Reviewed at"
+  line below, whose wpt links show 7 characters.
 - Link a fix or option that isn't applied by its commit on the fork, once pushed, never by its
   branch, which moves: one link per repo (e.g. `option b: [spec](<URL>), [test](<URL>)`), and for
   several commits the compare view `https://github.com/<fork>/compare/<base sha>...<head sha>`.

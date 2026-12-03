@@ -7,6 +7,9 @@
   `git clone --shared <checkout> <temp dir>`, not `git worktree`: html-build's `build.sh` needs
   `.git` to be a directory. Fetch commits back with `git fetch <temp dir> <branch>:<branch>`,
   and delete the clone when done.
+- In a clone, set `user.name` and `user.email` from the checkout, and for wpt symlink the
+  checkout's `_venv3`. Never push from a clone (its `origin` is the local checkout): fetch back
+  and push from the checkout.
 - For HTML, run `html-spec-review`'s `split_html.py split` in each checkout or clone you or an
   agent will read, after checking out the state to read, and `concat` before building, diffing,
   or committing.
@@ -54,6 +57,8 @@ If a name is taken, add a numeric suffix.
   prototype). Later sessions find applied items by it, even after a rebase changes patch IDs.
 - Add a test for every normative spec change, and where possible show that it fails against the
   old behavior. If nothing can observe the change, say so in the item instead.
+- Run every test you write or change, in a browser that implements the feature and in one that
+  doesn't where they exist, before offering it. A harness error or timeout means it isn't ready.
 - Fix problems in your own unpushed commits with `git commit --fixup`.
 
 ## Finish
@@ -66,8 +71,9 @@ At the end of every run, pushed or not:
   --hard <noted ID>` and tell the user.
 - Read each of your commits (`git show`) and check that its message describes exactly its diff:
   nothing it describes is missing, and nothing in the diff is undescribed. Fix mismatches.
-- Before there's a PR, combine your applied and editorial fixes into one commit by default,
-  keeping every `Review-item:` trailer, and offer to fold it into the user's own commits.
+- Before there's a PR, ask whether to keep your applied and editorial fixes as separate commits,
+  combine them into one (keeping every `Review-item:` trailer), or fold them into the user's own
+  commits.
 - Write the local record ([`state.md`](state.md) §Local record).
 - Switch each checkout back to what it had checked out at the start.
 
