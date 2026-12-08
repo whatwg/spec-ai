@@ -474,10 +474,10 @@ Features touching parsing, security, loading, or scripting often span multiple s
 
 ## 14. Reviewing Web Platform Tests (WPT) & Coverage Auditing `[design]`
 
-A specification review is never complete without inspecting the accompanying Web Platform Tests (WPT). Reviewing the WPT PR diff in parallel with the spec diff is essential to catch untested branches, omitted sibling methods, and underspecified behaviors. Flag missing tests as defects when a changed branch, sibling call site, or permutation specifically changed by the PR has no coverage, or when a missing case uncovers a real implementation divergence. Don't demand exhaustive permutations of edge cases or option combinations for a branch that is already covered, and don't flag missing tests for behaviors not directly changed by the PR (omit them, or note them as optional).
+A specification review is never complete without inspecting the accompanying Web Platform Tests (WPT). Reviewing the WPT PR diff in parallel with the spec diff is essential to catch untested branches, omitted sibling methods, and underspecified behaviors. Flag a missing test as a defect when a branch, sibling call site, or permutation the PR changes has no coverage. Don't flag further permutations of edge cases or option combinations for a covered branch unless one hits a distinct untested branch or uncovers a real implementation divergence, and don't flag missing tests for behavior the PR doesn't change (omit them, or note them as optional).
 
 ### 14.1. The Diff-to-Test Mapping (Audit Every Changed Branch)
-- **Line-by-Branch Verification**: Every distinct algorithmic branch (`If ...`, `Otherwise, if ...`, `Switch ...`, `throw a ... DOMException`), error-precedence change, or permutation specifically changed by the spec diff should have a corresponding test case in WPT. Once a changed branch is covered, don't flag additional permutations of downstream edge cases that hit the same branch unless a missing case uncovers a real implementation divergence; leave missing tests for behaviors not directly changed by the PR unflagged (or explicitly optional).
+- **Line-by-Branch Verification**: Every distinct algorithmic branch (`If ...`, `Otherwise, if ...`, `Switch ...`, `throw a ... DOMException`), error-precedence change, or permutation the spec diff changes should have a corresponding test case in WPT, scoped as in §14.
 - **Audit Sibling Call Sites**: Authors often write tests only for the flagship API that prompted the PR (e.g. `setHTML()`), while omitting tests for the 5 legacy methods (`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `createContextualFragment`, `DOMParser`) that were refactored in the same spec diff.
   - *Review Rule*: Check that every modified caller in the spec PR is explicitly tested in WPT.
 
@@ -589,7 +589,7 @@ Before finalizing or approving any HTML specification PR, run through this compr
 - [ ] `[design]` **Findings Consolidated**: Are findings with a shared root cause reported as one, with one fix (see 13.4)?
 
 ### Web Platform Tests (WPT) Coverage Audit `[design]`
-- [ ] **Diff-to-Test Mapping**: Does every distinct changed branch, throwing condition, fallback path, and permutation specifically changed by the spec diff have a test case (without demanding extra permutations of already-covered branches unless a case uncovers an implementation divergence, and without flagging missing tests for behaviors not directly changed by the PR except as optional)?
+- [ ] **Diff-to-Test Mapping**: Does every distinct changed branch, throwing condition, fallback path, and permutation the spec diff changes have a test case, scoped as in §14?
 - [ ] **Sibling Sinks Tested**: Are all modified parallel methods (`Element.innerHTML`, `ShadowRoot.innerHTML`, `outerHTML`, `insertAdjacentHTML`, `createContextualFragment`, `setHTML`) tested, not just the primary new API?
 - [ ] **Atomicity Tested**: Are tests present verifying that when an exception is thrown, the destination DOM remains pristine and unmutated?
 - [ ] **Context-Sensitive Elements**: Where the change interacts with them, are `<template>`, `<table>`/`<tbody>`, `<select>`, `<script>`, and XML/XHTML documents covered?
