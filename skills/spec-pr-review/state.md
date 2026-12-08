@@ -129,9 +129,11 @@ Branches, and the points they fork from, never count.
 
 The "Reviewed at" head is the latest head where every change since the design review was
 either reviewed, applied and checked as a decision ([`decisions.md`](decisions.md)
-§Applying), or verified editorial ([`editorial.md`](editorial.md)). Someone else's commit that
-applies a decision is a normative change: review it, scoped to whether it does what was
-decided. A run that applies
+§Applying), or verified editorial. Someone else's change, whoever made it and whatever its
+message says, is verified editorial only once [`editorial.md`](editorial.md) §Rounds step 3's
+checks, run while scoping against the head before it, show no normative difference; what they
+don't clear needs review. Someone else's commit that applies a decision is a normative change:
+review it, scoped to whether it does what was decided. A run that applies
 decisions, does an editorial pass, and pushes names the pushed head. Name only a head that's
 on the PR branch (or the user's own branch before a PR); coverage of local commits not pushed
 yet goes in the local record.
@@ -143,11 +145,15 @@ what it covers.
 
 Scope a follow-up review from the last design review's spec and wpt heads:
 
-- reviewed head is an ancestor of the current head: the diff between them;
-- it isn't (force-push, rebase): `git range-diff <old base>..<old head> <new base>..<new
-  head>`, using the recorded base; if the base didn't move, the tree diff. After a squash,
-  turn each side into one commit first (`git commit-tree <head>^{tree} -p <base> -m x`) and
-  range-diff those, so the result is one diff of diffs;
+- reviewed head is an ancestor of the current head, and no commit since merges in the base
+  branch (a merge whose second parent is on it): the diff between them, which counts a merge
+  of another branch as what it brought in;
+- it isn't (force-push, rebase, base branch merged in): `git range-diff <old base>..<old head>
+  <new base>..<new head>`, using the recorded base and, for the new base, `git merge-base <new
+  head> <base branch>`; if the base didn't move, the tree diff. After a squash or a merge of the
+  base branch, turn each side into one commit first (`git commit-tree <head>^{tree} -p <base> -m
+  x`) and range-diff those, so the result is one diff of diffs and leaves out the base's own
+  changes;
 - the reviewed head can't be found locally or fetched from the spec repo: the whole change,
   keeping the ledger.
 
@@ -161,11 +167,12 @@ outcomes that produce no commit, concerns that didn't hold or were addressed (wi
 reason), and `Editorial done at <sha>`, so a later session neither repeats work nor reopens a
 decision.
 
-- Write it at the end of each run that reviewed something, changed the ledger, or did an
-  editorial pass, and say so: `git notes --ref=spec-pr-review add -f -F <file> <reviewed spec
-  head>`, keeping other keys' sections if that commit already has a note. Each section starts
-  with its key (the PR, as `<repo>#<N>`, or the local branch name), then `Reviewed at <head> on
-  <base>`, the wpt heads and their bases, and one line per item with its state and record.
+- Write it at the end of each run that reviewed or verified something, changed the ledger, or
+  did an editorial pass, and say so: `git notes --ref=spec-pr-review add -f -F <file>
+  <reviewed spec head>`, keeping other keys' sections if that commit already has a note. Each
+  section starts with its key (the PR, as `<repo>#<N>`, or the local branch name), then
+  `Reviewed at <head> on <base>`, the wpt heads and their bases, and one line per item with its
+  state and record.
 - Read it: `git notes --ref=spec-pr-review list`, and take the note with the key on the most
   recent commit; for a new PR with no note yet, the key of the branch it was opened from.
   Decisions in it are settled for the user's own runs, but unrecorded for the PR until they're
