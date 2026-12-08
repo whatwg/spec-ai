@@ -51,8 +51,12 @@ tests and give the results to the Tests reviewer.
     timeouts, not just failures. Run them where it isn't implemented too: subtests that pass
     there may not be able to fail. If you can't use `./wpt run`, load the files in the browsers
     and say so; a hand-written page checks a finding but doesn't replace running the tests.
-  - Every behavior delta needs a test that can fail, and expectations follow the spec, not an
-    engine.
+  - Every changed branch, behavior delta, or permutation specifically changed by the PR needs a
+    test that can fail, and expectations follow the spec, not an engine. Don't flag missing
+    permutations of edge cases or option combinations for a branch that's already covered unless a
+    missing case hits a distinct untested branch or uncovers a real implementation divergence.
+    Don't flag missing tests for behavior not directly changed by the PR (or mark them optional in
+    the briefing, not as defects).
   - Look for flakiness, leaked state, and stalls: waits and cleanups that depend on the behavior
     under test should time out. Scan inline scripts for a literal `</script>`.
   - A failing test is a finding only if it contradicts the spec, can't fail, is flaky, leaks

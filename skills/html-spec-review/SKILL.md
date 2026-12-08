@@ -474,10 +474,10 @@ Features touching parsing, security, loading, or scripting often span multiple s
 
 ## 14. Reviewing Web Platform Tests (WPT) & Coverage Auditing `[design]`
 
-A specification review is never complete without inspecting the accompanying Web Platform Tests (WPT). Reviewing the WPT PR diff in parallel with the spec diff is essential to catch edge cases, omitted sibling methods, and underspecified behaviors.
+A specification review is never complete without inspecting the accompanying Web Platform Tests (WPT). Reviewing the WPT PR diff in parallel with the spec diff is essential to catch untested branches, omitted sibling methods, and underspecified behaviors. Flag a missing test as a defect when a branch, sibling call site, or permutation the PR changes has no coverage. Don't flag further permutations of edge cases or option combinations for a covered branch unless one hits a distinct untested branch or uncovers a real implementation divergence, and don't flag missing tests for behavior the PR doesn't change (omit them, or note them as optional).
 
 ### 14.1. The Diff-to-Test Mapping (Audit Every Changed Branch)
-- **Line-by-Branch Verification**: Every algorithmic condition (`If ...`, `Otherwise, if ...`, `Switch ...`, `Assert`, `throw a ... DOMException`) introduced or modified in the spec diff must have a corresponding test case in WPT.
+- **Line-by-Branch Verification**: Every distinct algorithmic branch (`If ...`, `Otherwise, if ...`, `Switch ...`, `throw a ... DOMException`), error-precedence change, or permutation the spec diff changes should have a corresponding test case in WPT, scoped as in §14.
 - **Audit Sibling Call Sites**: Authors often write tests only for the flagship API that prompted the PR (e.g. `setHTML()`), while omitting tests for the 5 legacy methods (`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `createContextualFragment`, `DOMParser`) that were refactored in the same spec diff.
   - *Review Rule*: Check that every modified caller in the spec PR is explicitly tested in WPT.
 
@@ -487,12 +487,12 @@ A specification review is never complete without inspecting the accompanying Web
 - **Atomicity Tests**: When an API is specified to validate options before mutating the DOM, the WPT must verify that throwing an exception leaves the destination DOM **completely untouched** (e.g., child nodes were not cleared or removed prior to throwing).
 - **Disconnected Nodes**: Verify behavior when invoked on detached elements or nodes without parents (does it throw, no-op, or return a closed/errored stream?).
 
-### 14.3. Combinatorial Matrix Coverage
-- When an API introduces multiple configuration flags or modes (e.g. `safe` vs. `unsafe`, `runScripts: true` vs. `false` vs. omitted/default, synchronous vs. streaming), the WPTs must test the **Cartesian product** of those options.
-- Test both the explicit values (`{ runScripts: false }`, `{ runScripts: true }`) and the default/omitted dictionary behavior (`{}`).
+### 14.3. Option & Interaction Coverage
+- When an API introduces configuration flags or modes (e.g. `safe` vs. `unsafe`, `runScripts: true` vs. `false` vs. omitted/default, synchronous vs. streaming), test each explicit value, the default/omitted dictionary behavior (`{}`), and any option combinations or permutations specifically changed by the PR (shared branches, precedence rules, or implementation divergence).
+- Don't demand the full Cartesian product of independent options or every permutation of edge cases when the underlying branch is already covered and engines agree.
 
 ### 14.4. Context-Sensitive Node Edge Cases
-Fragment parsing and DOM mutations vary significantly across node types. Ensure WPT coverage exists for:
+Fragment parsing and DOM mutations vary significantly across node types. Where a spec change interacts with these contexts (or engines diverge on them), ensure WPT coverage exists for:
 - **`<template>` Elements**: Verify operations target `template.content` (`template contents`) rather than direct template children across all method variants.
 - **Foster Parenting & Table Contexts**: Parsing fragments in `<table>`, `<tbody>`, `<tr>`, `<td>` contexts.
 - **Form Contexts**: Parsing fragments inside `<select>` or `<optgroup>`.
@@ -589,12 +589,12 @@ Before finalizing or approving any HTML specification PR, run through this compr
 - [ ] `[design]` **Findings Consolidated**: Are findings with a shared root cause reported as one, with one fix (see 13.4)?
 
 ### Web Platform Tests (WPT) Coverage Audit `[design]`
-- [ ] **Diff-to-Test Mapping**: Does every new branch, throwing condition, and fallback path in the spec diff have an explicit test case?
+- [ ] **Diff-to-Test Mapping**: Does every distinct changed branch, throwing condition, fallback path, and permutation the spec diff changes have a test case, scoped as in §14?
 - [ ] **Sibling Sinks Tested**: Are all modified parallel methods (`Element.innerHTML`, `ShadowRoot.innerHTML`, `outerHTML`, `insertAdjacentHTML`, `createContextualFragment`, `setHTML`) tested, not just the primary new API?
 - [ ] **Atomicity Tested**: Are tests present verifying that when an exception is thrown, the destination DOM remains pristine and unmutated?
-- [ ] **Context-Sensitive Elements**: Are tests included for `<template>`, `<table>`/`<tbody>`, `<select>`, `<script>`, and XML/XHTML documents?
-- [ ] **Fallback Paths Tested**: Are tests present for non-fetch / null-controller navigations (`about:srcdoc`, `javascript:`, error pages)?
-- [ ] **Combinatorial Matrix**: Are all combinations of boolean flags (e.g. `safe` × `runScripts` false/true/default) tested?
+- [ ] **Context-Sensitive Elements**: Where the change interacts with them, are `<template>`, `<table>`/`<tbody>`, `<select>`, `<script>`, and XML/XHTML documents covered?
+- [ ] **Fallback Paths Tested**: Where a change guards a previously unconditional step, are affected non-fetch / null-controller paths (`about:srcdoc`, `javascript:`, error pages) covered?
+- [ ] **Option & Interaction Coverage**: Are new option values, defaults, and option combinations specifically changed by the PR tested (without demanding a full Cartesian product of independent options)?
 - [ ] **Spec vs. Engine Truth**: Do tests assert the normative spec behavior rather than current browser engine quirks?
 - [ ] **Tentative Naming Correctness**: Are fixes to existing standard methods placed in non-tentative files, while novel APIs use `.tentative.html`?
 - [ ] **Non-Masking Negative Tests**: In fallback/negative tests, would partially parsing the invalid input select a *different* outcome from the fallback?
