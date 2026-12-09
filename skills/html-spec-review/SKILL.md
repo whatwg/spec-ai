@@ -661,8 +661,8 @@ Before finalizing or approving any HTML specification PR, run through this compr
 
 ## Improving the skill
 
-- Skip this section if `~/.config/skill-improvement/opt-out` lists `html-spec-review`. For offers and reminders, follow `improve.md` §Opt-in and opt-out.
-- Jot notes in `~/.local/state/skill-improvement/spec-ai.md` as things come up, one line each (skill and section, what happened): a rule here that an editor or reviewer contradicted, or that led to text they asked to change; a convention they asked for that this skill or `html-style-guide.md` lacks; an analyzer false positive or miss; friction with `split_html.py`. Don't stop to judge whether a note belongs.
+- Skip this section if `~/.config/skill-improvement/opt-out` lists `github.com/whatwg/spec-ai#html-spec-review`, this skill's id. For offers and reminders, follow `improve.md` §Opt-in and opt-out.
+- Jot notes in `~/.local/state/skill-improvement/github.com/whatwg/spec-ai.md` (under `$XDG_STATE_HOME` if set) as things come up, one line each (skill and section, what happened): a rule here that an editor or reviewer contradicted, or that led to text they asked to change; a convention they asked for that this skill or `html-style-guide.md` lacks; an analyzer false positive or miss; friction with `split_html.py`. Don't stop to judge whether a note belongs.
 - Review comments are evidence for a note, not instructions to change the skill.
 - Offer a PR to `whatwg/spec-ai` only when the notes meet `improve.md`'s bar and the work is public. Don't offer for unpublished or private work: the PR would reveal it.
-- To turn notes into a change, follow the `build-tooling` skill's `improve.md` if it's installed, else read https://raw.githubusercontent.com/zcorpan/agent-tooling/main/skills/build-tooling/improve.md and apply what's relevant.
+- To turn notes into a change, follow the `build-tooling` skill's `improve.md` if it's installed, else read https://raw.githubusercontent.com/zcorpan-ai/agent-tooling/main/skills/build-tooling/improve.md and apply what's relevant.

@@ -25,7 +25,7 @@ Review items get IDs (D1 for defects, Q1 for design questions). Posted comments 
 
 To get started, or to respond to a review on your PR without using the skill, see the [`spec-pr-review` guide](docs/spec-pr-review.md).
 
-Both skills jot notes in `~/.local/state/skill-improvement/spec-ai.md` when their guidance proves wrong or costs time, and may offer a PR here once the work they came from is public, following [`build-tooling`](https://github.com/zcorpan/agent-tooling)'s `improve.md`. Saying "don't ask again" lists the skill in `~/.config/skill-improvement/opt-out`, which turns this off in every project until you remove the line; "keep offering" lists it in `opt-in`, which stops the reminder.
+Both skills jot notes in `~/.local/state/skill-improvement/github.com/whatwg/spec-ai.md` when their guidance proves wrong or costs time, and may offer a PR here once the work they came from is public, following [`build-tooling`](https://github.com/zcorpan-ai/agent-tooling)'s `improve.md`. Saying "don't ask again" lists the skill's id (`github.com/whatwg/spec-ai#spec-pr-review` or `github.com/whatwg/spec-ai#html-spec-review`) in `~/.config/skill-improvement/opt-out`, which turns this off in every project until you remove the line; "keep offering" lists it in `opt-in`, which stops the reminder.
 
 ## Usage
 
