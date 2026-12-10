@@ -56,8 +56,8 @@ At most 3. Each round:
      rename or move you made. It must report no differences.
    - Check every note, introduction, or `domintro` sentence you added or rewrote against the
      normative text at HEAD.
-   - For HTML, run `html-spec-review`'s `check_webidl.py` and `check_algorithms.py`; only hits
-     in changed lines count.
+   - For HTML, run `html-spec-review`'s `check_webidl.py` and `check_algorithms.py` on `source`
+     with `--base <the PR's base branch>`, which prints only new findings.
    - Check each commit's message against its diff ([`git.md`](git.md) §Commits).
    - Lint and build.
 

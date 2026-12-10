@@ -15,6 +15,9 @@ import argparse
 from pathlib import Path
 from typing import List, Tuple, Dict, Set
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import base_compare  # noqa: E402
+
 
 class IDLIssue:
     def __init__(self, filename: str, line_no: int, rule: str, message: str, snippet: str = ""):
@@ -133,8 +136,7 @@ class WebIDLAnalyzer:
                     line
                 ))
 
-    def analyze_file(self, filepath: Path) -> List[IDLIssue]:
-        content = filepath.read_text(encoding='utf-8', errors='replace')
+    def analyze_content(self, filename: str, content: str) -> List[IDLIssue]:
         blocks = self.extract_idl_blocks(content)
 
         # First pass: collect dictionaries
@@ -143,7 +145,7 @@ class WebIDLAnalyzer:
 
         # Second pass: check IDL rules
         for line_no, block_text in blocks:
-            self.check_block(str(filepath), line_no, block_text)
+            self.check_block(filename, line_no, block_text)
 
         return self.issues
 
@@ -151,26 +153,35 @@ class WebIDLAnalyzer:
 def main():
     parser = argparse.ArgumentParser(description="Lint Web IDL blocks in WHATWG HTML specifications.")
     parser.add_argument("files", nargs="+", type=Path, help="HTML source files to inspect")
+    parser.add_argument("--base", metavar="REV",
+                        help="Report only findings new since the merge base of REV and HEAD "
+                             "(e.g. origin/main); the files must be tracked, such as `source`")
     parser.add_argument("--fail-on-issue", action="store_true", default=True, help="Exit with non-zero status if issues are found")
     args = parser.parse_args()
 
-    analyzer = WebIDLAnalyzer()
-    total_issues = 0
-
+    # One analyzer per side across all files, so definitions in one file count for the others.
+    head, base = WebIDLAnalyzer(), WebIDLAnalyzer()
+    commit = None
     for f in args.files:
         if not f.is_file():
             continue
-        file_issues = analyzer.analyze_file(f)
-        total_issues += len(file_issues)
+        head.analyze_content(str(f), f.read_text(encoding='utf-8', errors='replace'))
+        if args.base:
+            commit = commit or base_compare.resolve_base(args.base, f)
+            base.analyze_content(str(f), base_compare.base_content(commit, f))
+    issues, matched = head.issues, 0
+    if args.base:
+        issues, matched = base_compare.new_issues(head.issues, base.issues)
 
-    if total_issues > 0:
-        print(f"Found {total_issues} Web IDL issue(s):")
-        for issue in analyzer.issues:
+    since = f" new since {commit[:12]} ({matched} also at base)" if commit else ""
+    if issues:
+        print(f"Found {len(issues)} Web IDL issue(s){since}:")
+        for issue in issues:
             print(f"  {issue}")
         if args.fail_on_issue:
             sys.exit(1)
     else:
-        print("Web IDL Analyzer: All checks passed. No issues found.")
+        print(f"Web IDL Analyzer: All checks passed. No issues found{since}.")
         sys.exit(0)
 
 
