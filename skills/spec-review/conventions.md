@@ -24,6 +24,11 @@ note and example markup, commit message format. Where the spec is consistent, th
 convention. Where nearby text is inconsistent or nothing documents it, don't report it as a
 finding against the change; list it as something the user could raise upstream.
 
+## Modernizing
+
+Item 2 holds for a small change. When a change rewrites much of a region or edits a short
+algorithm, [`modernize.md`](modernize.md) says when to offer modernizing it instead.
+
 ## Gaps
 
 When a profile here disagrees with the repo's own docs, follow the repo and note the profile as

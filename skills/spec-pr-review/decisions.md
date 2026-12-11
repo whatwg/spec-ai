@@ -35,6 +35,10 @@ only items the user has seen in this conversation's briefing or list.
 
 ## Applying
 
+For a modernization question: the separate-PR option runs [`modernize.md`](modernize.md); "in
+this change" puts the region in the editorial phase's scope ([`editorial.md`](editorial.md)
+§Scope); a follow-up or leaving it records the outcome only.
+
 - Apply only from your own proposal and prototype branches, or write the fix fresh on the
   working branch.
 - Cherry-pick the chosen commits, spec and tests, onto the working branches. On a conflict in

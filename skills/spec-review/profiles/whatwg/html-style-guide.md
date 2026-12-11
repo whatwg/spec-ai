@@ -25,6 +25,8 @@ rules (§1) and the rules written for them (`ELEM-DOMINTRO`, `CONF-RFC2119`), bu
 rules. Rules do not turn carried-over text into a finding: a step that was merely re-wrapped, text
 restored by a revert, or a single step added inside a Legacy algorithm follows the surrounding
 style. Flag a Legacy form only when a PR introduces a new algorithm, section, or several new steps.
+Modernizing the rest of a region is one question, not findings
+([`modernize.md`](../../modernize.md)).
 
 **Markup.** Examples show Wattsi markup, which `source` uses until HTML moves to Bikeshed. On
 Bikeshed source (`formats/bikeshed.md`), apply the same convention in Bikeshed markup: `<span>` and

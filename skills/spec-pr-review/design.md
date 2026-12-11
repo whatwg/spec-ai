@@ -85,6 +85,17 @@ go in the report's "Not this change's" list, never in a posted comment:
 - PR description wording, landing order, and the merge commit message, which the editors
   handle at merge time.
 
+Then run `spec-review`'s `scripts/find_modernization.py <file> --base <the PR's base> --pr <N>`
+(`spec-review`'s `modernize.md` §In a review), over the whole change even in a scoped run, and
+raise only what no earlier review raised. It's a question of scope, not an editorial finding, so
+it belongs here:
+
+- Blocked: no item. The briefing and the comment say the change should land after the PR that
+  modernizes its text, and be rebased onto it.
+- Each candidate is one design question, with that file's options and no prototypes (they only
+  differ in where it lands). Never raise one item per form.
+- Legacy forms in added lines go to the editorial phase.
+
 Then:
 
 - **Defect** (`D<N>`): wrong behavior with one sensible fix, because the intent is clear and only
