@@ -26,13 +26,13 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from formats import BIKESHED_IDL, WATTSI_IDL, link_text, plain_text  # noqa: E402
 
 SPEC_FILE = re.compile(r"(^|/)source$|\.bs$")
 COMMENT = re.compile(r"<!--.*?-->", re.S)
-WATTSI_IDL = re.compile(r'<pre>\s*<code class="?idl"?[^>]*>(.*?)</code>\s*</pre>', re.S)
-BIKESHED_IDL = re.compile(
-    r"<(pre|xmp)\b[^>]*\bclass=(?:\"[^\"]*\bidl\b[^\"]*\"|'[^']*\bidl\b[^']*'|idl\b)[^>]*>"
-    r"(.*?)</\1>", re.S)
 # Blocks whose content is literal text or metadata, not spec markup.
 LITERAL_BLOCK = re.compile(
     r"<(xmp|script|style)\b[^>]*>.*?</\1>"
@@ -64,15 +64,6 @@ STRING_LITERAL = re.compile(
     r"\"<code\b[^>]*>((?:(?!</code>)[^\"])*)</code>\"|\"\{\{([^}\"]*)\}\}\"|\"`([^`\"]*)`\"")
 BYTE_LITERAL = re.compile(
     r"`(?:<a\b[^>]*>)?<code\b[^>]*>((?:(?!</code>)[^`])*)</code>(?:</a>)?`")
-# Bikeshed autolink shorthands, reduced to the text they render.
-SHORTHANDS = [
-    re.compile(r"\{\{(.*?)\}\}", re.S),
-    re.compile(r"\[=(.*?)=\]", re.S),
-    re.compile(r"\[\$(.*?)\$\]", re.S),
-    re.compile(r"<\{(.*?)\}>", re.S),
-    re.compile(r"''(.*?)''", re.S),
-]
-BIKESHED_VAR = re.compile(r"\|(\w[\w -]*?)\|")
 
 
 def run_git(*args):
@@ -127,19 +118,8 @@ def squash(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def link_text(inner):
-    """Return what a Bikeshed autolink renders: `for/term!!type|text` -> text or term."""
-    if "|" in inner:
-        return inner.rsplit("|", 1)[1]
-    inner = inner.split("!!", 1)[0]
-    return inner.rstrip("/").rsplit("/", 1)[-1] if "/" in inner.rstrip("/") else inner
-
-
 def plain(markup):
-    for pattern in SHORTHANDS:
-        markup = pattern.sub(lambda m: link_text(m.group(1)), markup)
-    text = html.unescape(TAG.sub("", markup))
-    return squash(BIKESHED_VAR.sub(r"\1", text))
+    return squash(plain_text(markup))
 
 
 def without_non_normative(src):

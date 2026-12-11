@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Web IDL Static Analyzer for WHATWG HTML Specification.
+Web IDL Static Analyzer for WHATWG spec sources (Wattsi and Bikeshed).
 
-Checks Web IDL blocks (<pre><code class="idl">) in HTML spec sources or diffs:
-1. Rule 1: Cross-references inside Web IDL blocks must use <span>, NEVER <code>.
+Checks Web IDL blocks (Wattsi <pre><code class="idl">, Bikeshed <pre class=idl> and
+<xmp class=idl>) in spec sources or diffs:
+1. Rule 1 [Wattsi]: Cross-references inside Web IDL blocks must use <span>, NEVER <code>.
 2. Rule 2: Optional dictionary arguments without required members must have default '= {}'.
 3. Additional: Prohibits <var> tags inside IDL blocks, and flags multiple member declarations on a single line.
 """
@@ -17,6 +18,7 @@ from typing import List, Tuple, Dict, Set
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import base_compare  # noqa: E402
+import formats  # noqa: E402
 
 
 class IDLIssue:
@@ -39,10 +41,18 @@ class WebIDLAnalyzer:
         self.issues: List[IDLIssue] = []
         # Track known dictionaries and whether they have required members
         self.known_dictionaries: Dict[str, bool] = {}  # name -> has_required_members
+        # Typedefs, interfaces, and enums, which the dictionary name heuristic mustn't flag
+        self.known_non_dictionaries: Set[str] = set()
+        self.blocks = 0
 
-    def extract_idl_blocks(self, content: str) -> List[Tuple[int, str]]:
+    def extract_idl_blocks(self, content: str, fmt: str = "wattsi") -> List[Tuple[int, str]]:
         """Finds all <pre class="idl">...</pre> and <pre><code class="idl">...</code></pre> blocks with starting line numbers."""
         blocks = []
+        if fmt == "bikeshed":
+            for match in formats.BIKESHED_IDL.finditer(content):
+                start_pos = match.start(2)
+                blocks.append((content[:start_pos].count('\n') + 1, match.group(2)))
+            return blocks
         pattern = re.compile(
             r'<pre(?:\s+class=["\']idl["\']>|\s*><code\s+class=["\']idl["\']>)(.*?)(?:</code>)?</pre>',
             re.DOTALL | re.IGNORECASE
@@ -64,8 +74,13 @@ class WebIDLAnalyzer:
             body = match.group(2)
             has_required = bool(re.search(r'\brequired\b', body))
             self.known_dictionaries[dict_name] = has_required
+        text = formats.plain_text(re.sub(r'<!--.*?-->', '', idl_text, flags=re.DOTALL))
+        for match in re.finditer(r'\btypedef\b[^;]*?\b(\w+)\s*;', text):
+            self.known_non_dictionaries.add(match.group(1))
+        for match in re.finditer(r'\b(?:interface(?:\s+mixin)?|callback(?:\s+interface)?|enum)\s+(\w+)', text):
+            self.known_non_dictionaries.add(match.group(1))
 
-    def check_block(self, filename: str, block_start_line: int, block_text: str):
+    def check_block(self, filename: str, block_start_line: int, block_text: str, fmt: str = "wattsi"):
         # Blank out comments (keeping line numbers), since they can hold commented-out IDL
         block_text = re.sub(r'<!--.*?-->', lambda m: '\n' * m.group(0).count('\n'), block_text, flags=re.DOTALL)
         lines = block_text.split('\n')
@@ -74,7 +89,7 @@ class WebIDLAnalyzer:
             line_no = block_start_line + idx
 
             # Rule 1: No <code> in IDL cross-references (must use <span>)
-            code_match = re.search(r'<code(?:\s+[^>]*)?>(.*?)</code>', line)
+            code_match = fmt == "wattsi" and re.search(r'<code(?:\s+[^>]*)?>(.*?)</code>', line)
             if code_match:
                 self.issues.append(IDLIssue(
                     filename, line_no, "IDL-XREF-SPAN",
@@ -113,6 +128,8 @@ class WebIDLAnalyzer:
                     if raw_type and raw_type in self.known_dictionaries:
                         if not self.known_dictionaries[raw_type]:
                             is_candidate_dict = True
+                    elif raw_type in self.known_non_dictionaries:
+                        pass
                     elif re.search(r'(?:Options|Init|Config)\b', type_str):
                         # Heuristic for dictionary names
                         is_candidate_dict = True
@@ -136,8 +153,9 @@ class WebIDLAnalyzer:
                     line
                 ))
 
-    def analyze_content(self, filename: str, content: str) -> List[IDLIssue]:
-        blocks = self.extract_idl_blocks(content)
+    def analyze_content(self, filename: str, content: str, fmt: str = "wattsi") -> List[IDLIssue]:
+        blocks = self.extract_idl_blocks(content, fmt)
+        self.blocks += len(blocks)
 
         # First pass: collect dictionaries
         for _, block_text in blocks:
@@ -145,18 +163,21 @@ class WebIDLAnalyzer:
 
         # Second pass: check IDL rules
         for line_no, block_text in blocks:
-            self.check_block(filename, line_no, block_text)
+            self.check_block(filename, line_no, block_text, fmt)
 
         return self.issues
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Lint Web IDL blocks in WHATWG HTML specifications.")
-    parser.add_argument("files", nargs="+", type=Path, help="HTML source files to inspect")
+    parser = argparse.ArgumentParser(
+        description="Lint Web IDL blocks in Wattsi and Bikeshed spec sources.",
+        epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("files", nargs="+", type=Path, help="spec source files to inspect")
     parser.add_argument("--base", metavar="REV",
                         help="Report only findings new since the merge base of REV and HEAD "
                              "(e.g. origin/main); the files must be tracked, such as `source`")
     parser.add_argument("--fail-on-issue", action="store_true", default=True, help="Exit with non-zero status if issues are found")
+    formats.add_format_argument(parser)
     args = parser.parse_args()
 
     # One analyzer per side across all files, so definitions in one file count for the others.
@@ -165,10 +186,14 @@ def main():
     for f in args.files:
         if not f.is_file():
             continue
-        head.analyze_content(str(f), f.read_text(encoding='utf-8', errors='replace'))
+        content = f.read_text(encoding='utf-8', errors='replace')
+        fmt = formats.analyzer_format(f, content, args.format)
+        if not fmt:
+            continue
+        head.analyze_content(str(f), content, fmt)
         if args.base:
             commit = commit or base_compare.resolve_base(args.base, f)
-            base.analyze_content(str(f), base_compare.base_content(commit, f))
+            base.analyze_content(str(f), base_compare.base_content(commit, f), fmt)
     issues, matched = head.issues, 0
     if args.base:
         issues, matched = base_compare.new_issues(head.issues, base.issues)
@@ -181,7 +206,11 @@ def main():
         if args.fail_on_issue:
             sys.exit(1)
     else:
-        print(f"Web IDL Analyzer: All checks passed. No issues found{since}.")
+        if not head.blocks:
+            print("Web IDL Analyzer: no IDL blocks found, so nothing was checked.")
+        else:
+            print(f"Web IDL Analyzer: All checks passed in {head.blocks} IDL blocks. "
+                  f"No issues found{since}.")
         sys.exit(0)
 
 

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-WPT Coverage & Diff Static Analyzer for WHATWG HTML Specification.
+WPT Coverage & Diff Static Analyzer for WHATWG spec sources (Wattsi and Bikeshed).
 
 Audits spec PR diffs or spec files against linked Web Platform Tests (WPT):
 1. Sibling Call Site & Sink Coverage:
    - Extracts all IDL interfaces, methods, and attributes modified in the spec diff (e.g., innerHTML, setHTML, createContextualFragment).
    - Scans WPT test files (or a WPT PR git diff) to verify that EVERY modified sink has test coverage.
-   - Flags modified methods that were forgotten in the WPT PR.
+   - Flags modified methods that were forgotten in the WPT PR, and, for a diff, IDL methods and
+     attributes the diff defines (<dfn method>, <dfn attribute>) that no test mentions.
 2. Exception Parity:
    - Scans modified algorithm steps for 'throw a "..." DOMException' and checks if WPT asserts those exception names.
 3. Tentative Naming Correctness:
@@ -17,11 +18,17 @@ Audits spec PR diffs or spec files against linked Web Platform Tests (WPT):
    - Flags assert_throws_js(TypeError, ...) or promise_rejects_js(..., TypeError, ...) calling a method added in the spec diff, directly or as obj[name](...), when the file has no assert_implements / assert_own_property / typeof / 'in' check for that method. Only runs when --spec-file is a diff.
 """
 
+import html
 import re
 import sys
 import argparse
 from pathlib import Path
 from typing import List, Set, Dict, Tuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import formats  # noqa: E402
+
+MEMBER_DFN = re.compile(r'<dfn\b([^>]*)>(.*?)</dfn>', re.DOTALL | re.IGNORECASE)
 
 
 class CoverageIssue:
@@ -38,8 +45,16 @@ class CoverageIssue:
 
 
 class WPTCoverageAnalyzer:
-    def __init__(self):
+    def __init__(self, fmt: str = "wattsi"):
         self.issues: List[CoverageIssue] = []
+        self.fmt = fmt
+        self.checked = 0  # sinks, members, and exceptions found in the spec input
+
+    def text_of(self, content: str) -> str:
+        """Spec markup as text, for phrase matching."""
+        if self.fmt == "bikeshed":
+            return formats.plain_text(content)
+        return html.unescape(re.sub(r'<[^>]*>', '', content))
 
     def extract_sinks_from_spec_diff_or_file(self, content: str) -> Set[str]:
         """Extracts modified IDL methods and attributes (e.g. innerHTML, setHTML, parseHTML)."""
@@ -54,6 +69,8 @@ class WPTCoverageAnalyzer:
             r'\b(?:The\s+)?([a-zA-Z0-9_]+)\s+(?:getter|setter|method)\s+steps\b',
             r'\b(?:setHTML|setHTMLUnsafe|innerHTML|outerHTML|insertAdjacentHTML|createContextualFragment|parseHTML|parseHTMLUnsafe|parseFromString)\b'
         ]
+        if self.fmt == "bikeshed":
+            idl_member_patterns.append(r'\{\{\s*\w+/(\w+)')  # {{Interface/member()}}
 
         for pat in idl_member_patterns:
             for match in re.finditer(pat, content):
@@ -67,15 +84,48 @@ class WPTCoverageAnalyzer:
     def extract_thrown_exceptions(self, content: str) -> Set[str]:
         """Extracts DOMException names thrown in algorithm steps."""
         exceptions = set()
-        pattern = re.compile(r'throw\s+a\s+(?:<span>)?["\']?(\w+)["\']?(?:</span>)?\s+<code>?DOMException</code>?', re.IGNORECASE)
-        for match in pattern.finditer(content):
+        pattern = re.compile(r'throw\s+an?\s+["\'“]?(\w+)["\'”]?\s+DOMException', re.IGNORECASE)
+        for match in pattern.finditer(re.sub(r'\s+', ' ', self.text_of(content))):
             exceptions.add(match.group(1))
         return exceptions
+
+    def extract_defined_members(self, content: str) -> Set[str]:
+        """Returns the names of IDL methods and attributes defined with <dfn method/attribute>."""
+        members = set()
+        for match in MEMBER_DFN.finditer(content):
+            if re.search(r'(?:^|\s)(?:method|attribute)(?=[\s=]|$)', match.group(1)):
+                name = re.match(r'\s*(?:static\s+)?(\w+)', self.text_of(match.group(2)))
+                if name and len(name.group(1)) > 2:
+                    members.add(name.group(1))
+        return members
+
+    def extract_new_members(self, spec_text: str) -> Set[str]:
+        """For a diff, returns IDL members defined only in added lines."""
+        added, other = self.split_diff(spec_text)
+        if added is None:
+            return set()
+        return self.extract_defined_members(added) - self.extract_defined_members(other)
+
+    @staticmethod
+    def split_diff(spec_text: str):
+        """Returns (added, other) text of a diff, or (None, None) for a full spec file."""
+        lines = spec_text.splitlines()
+        if not any(line.startswith('@@') for line in lines):
+            return None, None
+        added = '\n'.join(line[1:] for line in lines if line.startswith('+') and not line.startswith('+++'))
+        other = '\n'.join(
+            line[1:] for line in lines
+            if line.startswith(' ') or (line.startswith('-') and not line.startswith('---'))
+        )
+        return added, other
 
     def audit_coverage(self, spec_text: str, wpt_files: List[Path]) -> List[CoverageIssue]:
         target_sinks = self.extract_sinks_from_spec_diff_or_file(spec_text)
         new_sinks = self.extract_new_sinks(spec_text)
+        new_members = self.extract_new_members(spec_text)
+        target_sinks |= new_members
         thrown_exceptions = self.extract_thrown_exceptions(spec_text)
+        self.checked = len(target_sinks) + len(thrown_exceptions)
 
         # Map each sink to the WPT files mentioning it
         sink_test_map: Dict[str, List[str]] = {sink: [] for sink in target_sinks}
@@ -121,7 +171,13 @@ class WPTCoverageAnalyzer:
                 "innerHTML", "outerHTML", "insertAdjacentHTML", "setHTML",
                 "setHTMLUnsafe", "createContextualFragment", "parseHTML", "parseHTMLUnsafe"
             }
-            if sink in priority_sinks and len(tests) == 0:
+            if sink in new_members and len(tests) == 0:
+                self.issues.append(CoverageIssue(
+                    "WPT-MISSING-SINK-COVERAGE",
+                    f"IDL member '{sink}' is defined in the spec diff, but has NO corresponding tests in the reviewed WPT files.",
+                    f"Ensure tests exist for '{sink}'."
+                ))
+            elif sink in priority_sinks and len(tests) == 0:
                 self.issues.append(CoverageIssue(
                     "WPT-MISSING-SINK-COVERAGE",
                     f"Specification sink '{sink}' was modified or referenced in the spec diff, but has NO corresponding tests in the reviewed WPT files.",
@@ -187,14 +243,9 @@ class WPTCoverageAnalyzer:
 
     def extract_new_sinks(self, spec_text: str) -> Set[str]:
         """For a diff, returns the sinks that appear only in added lines (none for a full spec file)."""
-        lines = spec_text.splitlines()
-        if not any(line.startswith('@@') for line in lines):
+        added, other = self.split_diff(spec_text)
+        if added is None:
             return set()
-        added = '\n'.join(line[1:] for line in lines if line.startswith('+') and not line.startswith('+++'))
-        other = '\n'.join(
-            line[1:] for line in lines
-            if line.startswith(' ') or (line.startswith('-') and not line.startswith('---'))
-        )
         return self.extract_sinks_from_spec_diff_or_file(added) - self.extract_sinks_from_spec_diff_or_file(other)
 
     def _check_unguarded_typeerror(self, wpt_path: Path, test_content: str, new_sinks: Set[str]) -> None:
@@ -241,10 +292,13 @@ class WPTCoverageAnalyzer:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Audit WPT test coverage against WHATWG HTML spec changes.")
+    parser = argparse.ArgumentParser(
+        description="Audit WPT test coverage against Wattsi and Bikeshed spec changes.",
+        epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--spec-file", type=Path, required=True, help="Spec source file or diff patch to inspect")
     parser.add_argument("--wpt-dir", type=Path, required=True, help="Path to WPT test directory or files")
     parser.add_argument("--fail-on-issue", action="store_true", default=False, help="Exit with non-zero status if missing coverage is found")
+    formats.add_format_argument(parser)
     args = parser.parse_args()
 
     if not args.spec_file.is_file():
@@ -258,7 +312,15 @@ def main():
     spec_content = args.spec_file.read_text(encoding='utf-8', errors='replace')
     wpt_files = list(args.wpt_dir.rglob("*.html")) + list(args.wpt_dir.rglob("*.js")) if args.wpt_dir.is_dir() else [args.wpt_dir]
 
-    analyzer = WPTCoverageAnalyzer()
+    fmt = args.format
+    if not fmt:
+        # A diff of a Bikeshed file names it in its headers.
+        diff_files = re.findall(r'^\+\+\+ \S*?([^/\s]+)$', spec_content[:5000], re.M)
+        fmt = "bikeshed" if any(f.endswith('.bs') for f in diff_files) else None
+    fmt = formats.analyzer_format(args.spec_file, spec_content, fmt)
+    if not fmt:
+        sys.exit(2)
+    analyzer = WPTCoverageAnalyzer(fmt)
     issues = analyzer.audit_coverage(spec_content, wpt_files)
 
     if issues:
@@ -267,6 +329,9 @@ def main():
             print(f"  {issue}\n")
         if args.fail_on_issue:
             sys.exit(1)
+    elif not analyzer.checked:
+        print("WPT Coverage Analyzer: no sinks, IDL members, or thrown DOMExceptions found in the "
+              "spec input, so nothing was checked.")
     else:
         print("WPT Coverage Analyzer: All modified sinks and exceptions have corresponding test coverage.")
         sys.exit(0)

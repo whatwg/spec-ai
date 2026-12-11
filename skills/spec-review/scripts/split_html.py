@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Split a single-file spec source (whatwg/html's `source`, or a large Bikeshed file) at each
+`<h2` into `split_source/` next to it, and concatenate it back.
+
+  split_html.py split [--force] FILE
+  split_html.py concat FILE
+"""
 import hashlib
 import os
 import re
