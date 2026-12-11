@@ -1,5 +1,5 @@
 ---
-name: html-spec-review
+name: spec-review
 description: >-
   Read before reading, drafting, editing, or reviewing text in the WHATWG HTML standard: `whatwg/html`'s `source` file, a PR against it, or new spec prose, algorithms, IDL, or examples for it. Triggers on: "HTML spec", "HTML standard", "whatwg/html", reading/editing `source`, "split the source", reviewing a whatwg/html PR.
 ---
@@ -663,7 +663,7 @@ Before finalizing or approving any HTML specification PR, run through this compr
 
 ## Improving the skill
 
-- Skip this section if `~/.config/skill-improvement/opt-out` lists `github.com/whatwg/spec-ai#html-spec-review`, this skill's id. For offers and reminders, follow `improve.md` §Opt-in and opt-out.
+- Skip this section if `~/.config/skill-improvement/opt-out` lists `github.com/whatwg/spec-ai#spec-review`, this skill's id. For offers and reminders, follow `improve.md` §Opt-in and opt-out.
 - Jot notes in `~/.local/state/skill-improvement/github.com/whatwg/spec-ai.md` (under `$XDG_STATE_HOME` if set) as things come up, one line each (skill and section, what happened): a rule here that an editor or reviewer contradicted, or that led to text they asked to change; a convention they asked for that this skill or `html-style-guide.md` lacks; an analyzer false positive or miss; friction with `split_html.py`. Don't stop to judge whether a note belongs.
 - Review comments are evidence for a note, not instructions to change the skill.
 - Offer a PR to `whatwg/spec-ai` only when the notes meet `improve.md`'s bar and the work is public. Don't offer for unpublished or private work: the PR would reveal it.
