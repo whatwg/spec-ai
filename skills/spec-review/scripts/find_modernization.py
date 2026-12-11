@@ -5,8 +5,9 @@ Two modes:
 - --base REV (a change): regions are leaf sections (heading to next heading) and <div algorithm>
   blocks. A region is a candidate when the change edits at least --threshold of it (lines removed
   plus lines added, over its lines at base and head), or edits an algorithm of at most --short
-  lines (cheap to modernize whole; mixed styles in one algorithm read badly), and its unchanged
-  lines use Legacy or Obsolete forms. A candidate section hides the candidates inside it.
+  lines of spec text (cheap to modernize whole; mixed styles in one algorithm read badly), and its
+  unchanged lines use Legacy or Obsolete forms. A candidate section hides the candidates inside
+  it.
 - --region ID|START-END (a modernization): the section with that heading id, subsections
   included, or those lines of the head. Lists all its Legacy and Obsolete forms.
 In --base mode it also lists Legacy forms in added lines, for the editorial pass.
@@ -195,6 +196,29 @@ def parse_hunks(diff):
         elif position is not None and line.startswith("-") and line[1:].strip():
             removals.append((position, 1))
     return added, removals
+
+
+def text_lines(lines):
+    """Return the 1-based numbers of lines with spec text: not blank, not only an HTML comment."""
+    result, in_comment = set(), False
+    for n, line in enumerate(lines, 1):
+        rest, text = line, False
+        while rest:
+            if in_comment:
+                end = rest.find("-->")
+                if end < 0:
+                    break
+                rest, in_comment = rest[end + 3:], False
+            else:
+                start = rest.find("<!--")
+                if rest[:start if start >= 0 else len(rest)].strip():
+                    text = True
+                if start < 0:
+                    break
+                rest, in_comment = rest[start + 4:], True
+        if text:
+            result.add(n)
+    return result
 
 
 def measure(region, lines, added, removals):
@@ -404,8 +428,9 @@ def main(argv=None):
     parser.add_argument("--threshold", type=float, default=0.5,
                         help="share of a region the change must edit (default 0.5)")
     parser.add_argument("--short", type=int, default=30,
-                        help="algorithms up to this many lines are candidates when edited at "
-                             "all (default 30; 0 turns this off)")
+                        help="algorithms with up to this many lines of spec text (not blank or "
+                             "only a comment) are candidates when edited at all (default 30; 0 "
+                             "turns this off)")
     parser.add_argument("--min-lines", type=int, default=8,
                         help="ignore regions smaller than this at base (default 8)")
     args = parser.parse_args(argv)
@@ -442,13 +467,15 @@ def main(argv=None):
             print(f"No changes to {path.name} since {commit[:12]}.")
             return 0
         touched, candidates = [], []
+        spec_text = text_lines(lines)
         for region in regions(lines):
             plus, minus, base_size, share = measure(region, lines, added, removals)
             if not plus and not minus:
                 continue
             region.update(plus=plus, minus=minus, share=share, forms=[])
             touched.append(region)
-            short = region["kind"] == "algorithm" and region["end"] - region["start"] < args.short
+            short = region["kind"] == "algorithm" and sum(
+                1 for n in range(region["start"], region["end"] + 1) if n in spec_text) <= args.short
             if not short and (share < args.threshold or base_size < args.min_lines):
                 continue
             if forms:
