@@ -6,9 +6,10 @@ description: >-
   exists, together with its web-platform-tests changes. Works out from the PR thread, commits, and
   conversation whether the change needs a design review (normative behavior, with prototyped
   options for humans to decide), decisions applied, or an editorial review and fix pass verified
-  not to change normative behavior. Triggers on "spec review", "review this spec PR", "review the
-  spec change", "spec design review", "spec editorial review", "editorial first". Not on a bare
-  "review", and not for reviewing anything that isn't a spec change.
+  not to change normative behavior. Also modernizes a spec section as its own editorial PR.
+  Triggers on "spec review", "review this spec PR", "review the spec change", "spec design
+  review", "spec editorial review", "editorial first", "modernize first", "modernize this
+  section". Not on a bare "review", and not for reviewing anything that isn't a spec change.
 ---
 
 # spec-pr-review
@@ -41,6 +42,7 @@ design first, editorial once the design is settled.
 - [`design.md`](design.md): design review and briefing.
 - [`decisions.md`](decisions.md): decision modes and applying decisions.
 - [`editorial.md`](editorial.md): editorial review and fix rounds.
+- [`modernize.md`](modernize.md): a modernization as its own PR.
 - [`git.md`](git.md): before creating branches or commits, and at the end of every run.
 - [`posting.md`](posting.md): before any push, comment, or remote change.
 - [`groups.md`](groups.md): when the PR is part of a stack or group (see `state.md`).
@@ -85,11 +87,12 @@ design first, editorial once the design is settled.
 
 Overrides: "design only" or "spec design review" (no editorial phase); "editorial only" or "spec
 editorial review" (skip the design steps and say which items are still open); "editorial first"
-(editorial phase, then the flow); "redesign" (a design review with [`design.md`](design.md) §7);
-"from scratch" (review the whole change, ignoring coverage from before this run: every source in
-[`state.md`](state.md) §Last design review, `Editorial done at <sha>`, and confirmations that a
-commit applies a decision; decisions stay settled, new items get IDs after the highest one used
-([`state.md`](state.md) §Ledger), and the review checks those commits). Mode words
+(editorial phase, then the flow); "modernize first" or "modernize <section>"
+([`modernize.md`](modernize.md), then the flow if there's a PR); "redesign" (a design review with
+[`design.md`](design.md) §7); "from scratch" (review the whole change, ignoring coverage from before
+this run: every source in [`state.md`](state.md) §Last design review, `Editorial done at <sha>`, and
+confirmations that a commit applies a decision; decisions stay settled, new items get IDs after the
+highest one used ([`state.md`](state.md) §Ledger), and the review checks those commits). Mode words
 ("interactive", "fix defects", "fix all") are in [`decisions.md`](decisions.md).
 
 ## Improving the skill

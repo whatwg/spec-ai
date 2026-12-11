@@ -10,6 +10,8 @@ change: anything that might be one goes to the ledger, not into a commit.
   examples, and cross-references that still describe the old behavior. Updating it to match the
   change is editorial.
 - Editorial concerns from the thread ([`state.md`](state.md) §Human concerns).
+- A region a decider chose to modernize in this PR (`spec-review`'s `modernize.md` §Doing it),
+  in its own commits; and the Legacy forms `find_modernization.py` lists in added lines.
 - Spec style: `spec-review`'s `conventions.md`, the format file and profiles (with the style
   guide, if any), its `editorial.md`, and the `editorial/` topic files that fit the change.
 - wpt: `spec-review`'s `editorial/wpt.md`.

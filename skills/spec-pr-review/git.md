@@ -7,6 +7,8 @@
   `git clone --shared <checkout> <temp dir>`, not `git worktree`: html-build's `build.sh` needs
   `.git` to be a directory. Fetch commits back with `git fetch <temp dir> <branch>:<branch>`,
   and delete the clone when done.
+- A clone's `origin/<branch>` is the checkout's local branch, which may be stale: start from
+  the commit the checkout's `origin/<branch>` points to.
 - In a clone, set `user.name` and `user.email` from the checkout, and for wpt symlink the
   checkout's `_venv3`. Never push from a clone (its `origin` is the local checkout): fetch back
   and push from the checkout.
@@ -24,7 +26,10 @@ is keyed by that wpt PR (`wpt-<N>/fixes`), since one wpt PR can serve several sp
 
 - `fixes`: the working branch for someone else's PR;
 - `d<N>`: the proposed fix for defect `D<N>`;
-- `q<N>-<letter>`: option `<letter>` of question `Q<N>`.
+- `q<N>-<letter>`: option `<letter>` of question `Q<N>`;
+- `modernize-<region id>`: a modernization PR ([`modernize.md`](modernize.md)), keyed by the PR
+  whose review raised it, or by the repo (e.g. `html`) when the user asked for it directly. The
+  region id is the heading's id, or the anchor of the algorithm's definition.
 
 If a name is taken, add a numeric suffix.
 

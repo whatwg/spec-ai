@@ -1,0 +1,29 @@
+{
+  "source": "html-style-guide.md",
+  "notes": "Legacy and Obsolete forms from the style guide's Branch notes that a regex can find and whose rewrite can't change behavior. Left out on purpose: bare 'queue a task', 'spin the event loop' and synchronous sections, and 'browsing context' for navigables, since picking the replacement can be normative. 'match' is 'text' (tags dropped, Bikeshed shorthands rendered) or 'markup' (Bikeshed normalized to <var> and <code>). Spaces in a pattern match any whitespace, including line breaks. Patterns are case-sensitive unless they start with (?i). 'scope': 'algorithm' limits a form to <div algorithm> blocks. 'name': true marks a name, which an added line may keep when unchanged lines in its section use it. Sandboxing flags and other specs' flags (data-x-href) aren't boolean state here, so they're left out.",
+  "forms": [
+    {"rule": "ALG-PREAMBLE", "tier": "Legacy", "match": "text", "pattern": "(?<!must )\\b[Rr]un the following steps:"},
+    {"rule": "ALG-PREAMBLE", "tier": "Legacy", "match": "text", "pattern": "\\bthe user agent must run the following steps\\b"},
+    {"rule": "ALG-PREAMBLE", "tier": "Legacy", "match": "text", "pattern": "\\bWhen the user agent is to\\b"},
+    {"rule": "ALG-PREAMBLE", "tier": "Legacy", "match": "text", "pattern": "\\bIt returns\\b"},
+    {"rule": "FLOW-IF-THEN", "tier": "Legacy", "match": "text", "pattern": "\\bIf [^.:]{1,300}?, then:[ \\t]*(?:\\n|$)"},
+    {"rule": "FLOW-IF-THEN", "tier": "Legacy", "match": "text", "pattern": "\\bdo the following:"},
+    {"rule": "FLOW-SWITCH", "tier": "Legacy", "match": "text", "pattern": "(?i)\\brun the appropriate steps from the following list:"},
+    {"rule": "FLOW-SWITCH", "tier": "Legacy", "match": "text", "pattern": "(?i)\\bfollow these substeps:"},
+    {"rule": "FLOW-FOR-EACH", "tier": "Legacy", "match": "markup", "pattern": "\\bFor each <var>[^<]+</var> in\\b"},
+    {"rule": "VAR-CAMELCASE", "tier": "Legacy", "match": "markup", "name": true, "pattern": "<var>[a-z]+(?: [a-z]+)+</var>"},
+    {"rule": "VAR-CAMELCASE", "tier": "Obsolete", "match": "markup", "name": true, "pattern": "<var>[a-zA-Z]+(?:-[a-zA-Z]+)+</var>"},
+    {"rule": "VAR-THIS", "tier": "Legacy", "match": "text", "scope": "algorithm", "pattern": "\\bthis element\\b"},
+    {"rule": "VAL-MAP-OPS", "tier": "Legacy", "match": "markup", "pattern": "<var>[^<]+</var>'s <code[^>]*>[^<]+</code> member\\b"},
+    {"rule": "DFN-NO-FLAGS", "tier": "Legacy", "match": "markup", "pattern": "<dfn\\b(?![^>]*data-x-href)[^>]*>(?![^<]*sandbox)[^<]*\\bflag</dfn>"},
+    {"rule": "STATE-DECLARATION", "tier": "Legacy", "match": "text", "pattern": "\\bwhich is initially unset\\b"},
+    {"rule": "CALL-CONJUGATED", "tier": "Legacy", "match": "text", "pattern": "\\bapplying the [^.]{1,80}? algorithm (?:to|on)\\b"},
+    {"rule": "CALL-CONJUGATED", "tier": "Legacy", "match": "markup", "pattern": "\\band let <var>[^<]+</var> be the result\\b"},
+    {"rule": "API-STEPS-FORM", "tier": "Legacy", "match": "text", "pattern": "(?i)\\bon (?:getting|setting)\\b"},
+    {"rule": "API-STEPS-FORM", "tier": "Legacy", "match": "text", "pattern": "\\bmethod, when invoked, must\\b"},
+    {"rule": "API-STEPS-FORM", "tier": "Legacy", "match": "text", "pattern": "\\battribute must return\\b"},
+    {"rule": "EXC-THROW-DOMEXCEPTION", "tier": "Legacy", "match": "text", "pattern": "\\bthrow an? \\S+ exception\\b"},
+    {"rule": "EXC-THROW-DOMEXCEPTION", "tier": "Legacy", "match": "text", "pattern": "\\bthe user agent must throw\\b"},
+    {"rule": "DFN-TYPED", "tier": "Obsolete", "match": "markup", "formats": ["wattsi"], "pattern": "<dfn>\\s*<code data-x="}
+  ]
+}
