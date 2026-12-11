@@ -44,8 +44,8 @@ At most 3. Each round:
    Run `specfmt` where the repo uses it; on someone else's PR, with `--base-branch <the head
    you built on>`, so only your lines reflow.
 3. **Verify against B.**
-   - In the spec checkout, run `python3 <skill-dir>/scripts/check_normative_invariants.py spec
-     B HEAD`. Show that each reported difference is editorial.
+   - In the spec checkout, run `spec-review`'s `scripts/check_normative_invariants.py spec B
+     HEAD`. Show that each reported difference is editorial.
    - Have a fresh agent, not told why anything changed, compare the before and after text of
      each changed algorithm or normative paragraph (whole algorithms, not just hunks), and the
      assertions of each changed test. It tries to find an input, state, or reading under which

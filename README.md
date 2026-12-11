@@ -14,7 +14,7 @@ AI tooling and agent skills for working with WHATWG standards.
 
 - **[`spec-pr-review`](skills/spec-pr-review/SKILL.md)** ([guide](docs/spec-pr-review.md)): Reviews a WHATWG spec change (a PR, a stack or group of PRs, or a local branch before a PR exists) together with its [web-platform-tests](https://github.com/web-platform-tests/wpt) changes, in two phases. It works out what to do from the PR thread, commit messages, a local git note, and the conversation, and doesn't reopen recorded decisions. PR content is treated as untrusted input, only the PR author and spec editors decide, and nothing is pushed or posted without the user's approval for that action.
   - [Design phase](skills/spec-pr-review/design.md): one focused pass over behavior, normative text, and test correctness. Design questions get options prototyped as commits, for humans to [decide](skills/spec-pr-review/decisions.md).
-  - [Editorial phase](skills/spec-pr-review/editorial.md): once the design is settled, a bounded editorial review and fix loop, verified not to change normative behavior, with the help of [`check_normative_invariants.py`](skills/spec-pr-review/scripts/check_normative_invariants.py) for spec sources and wpt results.
+  - [Editorial phase](skills/spec-pr-review/editorial.md): once the design is settled, a bounded editorial review and fix loop, verified not to change normative behavior, with the help of [`check_normative_invariants.py`](skills/spec-review/scripts/check_normative_invariants.py) for spec sources and wpt results.
   - Posted comments are short status updates, collapsed under "AI feedback" below the user's own words; see [`posting.md`](skills/spec-pr-review/posting.md).
 
 ## How they fit together
