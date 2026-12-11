@@ -7,7 +7,8 @@
   (source formatting, element hierarchy, algorithm markup, `<var>` and `var-scope`), then
   [`html-style-guide.md`](html-style-guide.md) (editorial phase only), with rule IDs and
   Modern / Accepted / Legacy / Obsolete rankings. HTML closes all end tags and wraps `<li>` text
-  in `<p>`, unlike most other WHATWG specs.
+  in `<p>`, unlike most other WHATWG specs. [`html.legacy.json`](html.legacy.json) holds the
+  Legacy forms `find_modernization.py` looks for; change it with the style guide's rankings.
 - **Wrapping**: after editing, run [`specfmt`](https://github.com/domfarolino/specfmt) in the
   checkout (`-f` for uncommitted changes; on someone else's branch, `--base-branch <the head you
   built on>`): it reflows only changed lines.
