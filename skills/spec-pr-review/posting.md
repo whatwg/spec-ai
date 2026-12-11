@@ -70,10 +70,13 @@ user owns the comment:
   were posted since you numbered your new items, renumber them after the highest, with their
   branches and the trailers of your unpushed commits, and ask again with the change shown.
 - Push what the comment refers to first: call a commit a fix only once it's on the PR branch.
-- After posting, refetch once. If an earlier comment took the same new IDs for other items,
-  offer to edit yours to renumber, saying which pushed commits carry the old ID (posted IDs
-  win over trailers), and rename your branches for those items (locally, and on the fork by
-  pushing the new name and deleting the old).
+- After posting, refetch, retrying a few seconds apart until the listing includes your
+  comment (a listing that lags may also miss others). If an earlier comment took the same new
+  IDs for other items, offer to edit yours to renumber, saying which pushed commits carry the
+  old ID (posted IDs win over trailers), and rename your branches for those items (locally,
+  and on the fork by pushing the new name and deleting the old).
+- Mention these refetches only for what the user has to act on, such as a new comment your
+  text didn't account for.
 - Update rather than add: when the user's own comment on the PR goes stale (fixes applied,
   editorial commits pushed) and nobody has commented, reviewed, or approved since, offer to
   edit it (`gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id>`). Otherwise, or for
