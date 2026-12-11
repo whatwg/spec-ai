@@ -44,7 +44,7 @@ design first, editorial once the design is settled.
 - [`git.md`](git.md): before creating branches or commits, and at the end of every run.
 - [`posting.md`](posting.md): before any push, comment, or remote change.
 - [`groups.md`](groups.md): when the PR is part of a stack or group (see `state.md`).
-- For HTML spec text, `html-spec-review` (`../html-spec-review/` from this skill's directory);
+- For HTML spec text, `spec-review` (`../spec-review/` from this skill's directory);
   its `[design]` and `[editorial]` tags say which rules each phase checks.
 - For running tests, the `wpt` skill if it's installed.
 

@@ -101,7 +101,7 @@ Steer along the way if its choices aren't what you want.
 ## What you need
 
 - An AI coding agent that supports skills and subagents, with `spec-pr-review` installed, and
-  `html-spec-review` for whatwg/html (see [Usage](../README.md#usage)). Mostly used with Claude Code
+  `spec-review` for whatwg/html (see [Usage](../README.md#usage)). Mostly used with Claude Code
   so far.
 - The [GitHub CLI](https://cli.github.com/) (`gh`), logged in.
 - Local checkouts of the spec and of web-platform-tests/wpt. For whatwg/html, also

@@ -35,11 +35,11 @@ change introduces or exposes, and pre-existing bugs in algorithms it touches, ma
 pre-existing. Each cites any outcome it would reverse.
 They drop editorial ones and pre-existing bugs in algorithms the change doesn't touch.
 For HTML, split `source` in the clone they read (`split_html.py`) and give each the `[design]`
-rules of `html-spec-review` that fit its lens. Point them at a clean clone ([`git.md`](git.md)
+rules of `spec-review` that fit its lens. Point them at a clean clone ([`git.md`](git.md)
 §Checkouts) at the PR heads, not your working clones, and start your own prototypes only after
 §4, so they can't see your work. One reviewer can take several lenses when the change is small
 or stays in one area; otherwise use one per lens. Skip lenses that don't apply. You run the
-tests and give the results to the Tests reviewer, and for HTML, `html-spec-review`'s
+tests and give the results to the Tests reviewer, and for HTML, `spec-review`'s
 `check_wpt_coverage.py` output too.
 
 - **Design and intent**: does it solve the issue; alternatives; consistency with the rest of the
@@ -147,7 +147,7 @@ A redesign is a prototype for a question ("restructure the change?"), never a re
 2. **Rewrite.** A fresh agent rewrites the change from the brief, on a `q<N>-<letter>` branch
    in a clone that holds only the base, so it can't see the change (`git clone --shared
    --single-branch -b <base branch>`, then reset to the base commit; [`git.md`](git.md)
-   §Checkouts). For HTML, give it `html-spec-review`.
+   §Checkouts). For HTML, give it `spec-review`.
 3. **Compare.** A fresh agent gets the base, both versions, and the brief's cases. It traces
    every case and delta in both, and hunts for inputs where they differ. It reports what each
    adds (state, hunks, existing text rewritten, checks spread across call sites), and the
