@@ -92,6 +92,21 @@ class ModernizationTest(unittest.TestCase):
         self.assertIn("VAR-CAMELCASE Legacy x1", out)
         self.assertNotIn("VAR-THIS", out)  # the edited line is skipped
 
+    def test_comments_dont_count_toward_short(self):
+        steps = [f"Step {i}." for i in range(25)]
+        comment = "  <!-- a\n  long\n  comment -->\n" * 4
+        text = BASE.replace("  <h3 id=\"long\">", algorithm("commented", steps).replace(
+            "  <ol>\n", comment + "  <ol>\n") + "  <h3 id=\"long\">")
+        self.repo.commit(text, "add")
+        self.repo.commit(text.replace("Step 3.", "Step three."), "edit")
+        status, out = self.repo.run("--base", "HEAD^")
+        self.assertIn("algorithm commented", out)
+
+    def test_text_lines(self):
+        lines = ["<p>a</p>", "  <!-- x -->", "", "<!-- start", "middle", "end --> <p>b</p>",
+                 "<p>c</p> <!-- d -->"]
+        self.assertEqual(fm.text_lines(lines), {1, 6, 7})
+
     def test_long_algorithm_below_threshold(self):
         self.repo.commit(BASE.replace("unique text 3.", "changed text 3."), "edit")
         status, out = self.repo.run("--base", "HEAD^")

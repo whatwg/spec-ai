@@ -86,8 +86,9 @@ go in the report's "Not this change's" list, never in a posted comment:
   handle at merge time.
 
 Then run `spec-review`'s `scripts/find_modernization.py <file> --base <the PR's base> --pr <N>`
-(`spec-review`'s `modernize.md` §In a review). It's a question of scope, not an editorial
-finding, so it belongs here:
+(`spec-review`'s `modernize.md` §In a review), over the whole change even in a scoped run, and
+raise only what no earlier review raised. It's a question of scope, not an editorial finding, so
+it belongs here:
 
 - Blocked: no item. The briefing and the comment say the change should land after the PR that
   modernizes its text, and be rebased onto it.
