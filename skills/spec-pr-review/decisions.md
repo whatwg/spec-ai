@@ -47,6 +47,9 @@ only items the user has seen in this conversation's briefing or list.
   §Finish).
 - Outcomes without a commit (keep as is, declined, deferred, dropped) go in the local record
   and, with a PR, in the next comment ([`posting.md`](posting.md)).
+- When a fix changes a normative condition, a parameter name, or an edge case, update in the
+  same round what describes it: notes and author-facing summaries, the commit message, and the
+  wpt change, so none describes the old behavior.
 - Have one fresh agent check the applied commits against the delta list (reporting only problems
   the commits introduce or leave unfixed), and rerun the affected tests. Fix problems in your own
   commits with fixups ([`git.md`](git.md)); anything that needs a decision is a new item.

@@ -10,10 +10,9 @@ change: anything that might be one goes to the ledger, not into a commit.
   examples, and cross-references that still describe the old behavior. Updating it to match the
   change is editorial.
 - Editorial concerns from the thread ([`state.md`](state.md) §Human concerns).
-- Spec style: the repo's own conventions; for whatwg/html, `spec-review`'s `[editorial]`
-  rules and its `html-style-guide.md`.
-- wpt: `./wpt lint`, the style items in wpt's `docs/reviewing-tests/checklist.md`, consistency
-  with nearby tests, and test and file names.
+- Spec style: `spec-review`'s `conventions.md`, the format file and profiles (with the style
+  guide, if any), its `editorial.md`, and the `editorial/` topic files that fit the change.
+- wpt: `spec-review`'s `editorial/wpt.md`.
 
 Test pass conditions and coverage belong to the design phase.
 
@@ -56,8 +55,8 @@ At most 3. Each round:
      rename or move you made. It must report no differences.
    - Check every note, introduction, or `domintro` sentence you added or rewrote against the
      normative text at HEAD.
-   - For HTML, run `spec-review`'s `check_webidl.py` and `check_algorithms.py` on `source`
-     with `--base <the PR's base branch>`, which prints only new findings.
+   - Run the analyzers the format file lists, with `--base <the PR's base branch>`, which
+     prints only new findings.
    - Check each commit's message against its diff ([`git.md`](git.md) §Commits).
    - Lint and build.
 

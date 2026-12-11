@@ -20,9 +20,14 @@ if available).
 For each observable behavior the change affects, write the old and the new behavior: return
 values, exceptions, events and their order, state, timing, rendering. Also list what is
 deliberately unchanged, and the sibling entry points that share the changed algorithms. Check
-the list against the stated intent, in the description and the commit messages; a mismatch, or
-a change they describe that the diff doesn't make, is a finding. Everything below is checked
-against this list. In a scoped run, cover only the scope.
+the list against the stated intent, in the description and the commit messages; a mismatch, or a
+change they describe that the diff doesn't make, is a finding. So is an `Editorial:` prefix on a
+commit or title whose change has a behavior delta (a return value, an exception, when an event
+fires or an entry is created): editors and bots skip implementer, test, and documentation checks
+for it. Editors do accept `Editorial:` when the old text had one sensible reading and engines
+agree (an unbound variable that can only mean one thing, arguments in the wrong order); flag it
+only when the fix chooses between plausible readings or changes what a conforming implementation
+does. Everything below is checked against this list. In a scoped run, cover only the scope.
 
 ## 3. Parallel reviewers
 
@@ -34,13 +39,14 @@ and test-correctness issues, each with a concrete case (input and wrong outcome)
 change introduces or exposes, and pre-existing bugs in algorithms it touches, marked
 pre-existing. Each cites any outcome it would reverse.
 They drop editorial ones and pre-existing bugs in algorithms the change doesn't touch.
-For HTML, split `source` in the clone they read (`split_html.py`) and give each the `[design]`
-rules of `spec-review` that fit its lens. Point them at a clean clone ([`git.md`](git.md)
+Split the source in the clone they read if its format file says to, and give each
+`spec-review`'s `conventions.md`, the format file, the profiles, its `design.md`, and the
+`design/` topic files that fit its lens and the change. Point them at a clean clone ([`git.md`](git.md)
 §Checkouts) at the PR heads, not your working clones, and start your own prototypes only after
 §4, so they can't see your work. One reviewer can take several lenses when the change is small
 or stays in one area; otherwise use one per lens. Skip lenses that don't apply. You run the
-tests and give the results to the Tests reviewer, and for HTML, `spec-review`'s
-`check_wpt_coverage.py` output too.
+tests and give the results to the Tests reviewer, with `spec-review`'s `design/wpt.md`, and
+the `check_wpt_coverage.py` output where the format file lists it.
 
 - **Design and intent**: does it solve the issue; alternatives; consistency with the rest of the
   platform; compat and implementer status; security and privacy, including content in the
@@ -54,18 +60,8 @@ tests and give the results to the Tests reviewer, and for HTML, `spec-review`'s
     blocks it and ask before using a substitute. If you can't use `./wpt run`, load the files in
     the browsers and say so; a hand-written page checks a finding but doesn't replace running
     the tests.
-  - Before calling a behavior untested, `git grep` its identifiers across all of wpt, and say
-    what you searched.
-  - Every changed branch, behavior delta, or permutation specifically changed by the PR needs a
-    test that can fail, and expectations follow the spec, not an engine. Don't flag missing
-    permutations of edge cases or option combinations for a branch that's already covered unless a
-    missing case hits a distinct untested branch or uncovers a real implementation divergence.
-    Don't flag missing tests for behavior not directly changed by the PR (or mark them optional in
-    the briefing, not as defects).
-  - Look for flakiness, leaked state, and stalls: waits and cleanups that depend on the behavior
-    under test should time out. Scan inline scripts for a literal `</script>`.
-  - A failing test is a finding only if it contradicts the spec, can't fail, is flaky, leaks
-    state, or stalls the file; otherwise it's an implementation gap.
+  - What to check, coverage and correctness, is in `spec-review`'s `design/wpt.md`. Missing
+    tests it calls optional go in the briefing as optional, not as defects.
 - **Cross-spec contracts**: parameters, polarities, sentinels, and anchors agree with companion
   specs and their PRs.
 
@@ -147,7 +143,8 @@ A redesign is a prototype for a question ("restructure the change?"), never a re
 2. **Rewrite.** A fresh agent rewrites the change from the brief, on a `q<N>-<letter>` branch
    in a clone that holds only the base, so it can't see the change (`git clone --shared
    --single-branch -b <base branch>`, then reset to the base commit; [`git.md`](git.md)
-   §Checkouts). For HTML, give it `spec-review`.
+   §Checkouts). It writes spec text, so give it `spec-review`'s `conventions.md`, format file,
+   profiles (with the style guide), `design.md`, `editorial.md`, and the topic files that fit.
 3. **Compare.** A fresh agent gets the base, both versions, and the brief's cases. It traces
    every case and delta in both, and hunts for inputs where they differ. It reports what each
    adds (state, hunks, existing text rewritten, checks spread across call sites), and the

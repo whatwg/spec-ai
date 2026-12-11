@@ -26,6 +26,13 @@ rules. Rules do not turn carried-over text into a finding: a step that was merel
 restored by a revert, or a single step added inside a Legacy algorithm follows the surrounding
 style. Flag a Legacy form only when a PR introduces a new algorithm, section, or several new steps.
 
+**Markup.** Examples show Wattsi markup, which `source` uses until HTML moves to Bikeshed. On
+Bikeshed source (`formats/bikeshed.md`), apply the same convention in Bikeshed markup: `<span>` and
+`<i>` autolinks become `<a>` (or shorthands like `[=term=]` and `{{Interface}}` where enabled),
+`data-x` becomes `lt` (with `for` where the linking text is ambiguous), `w-nodev`/`w-dev` become
+`exclude-if`/`include-if` conditionals, and `subdfn` has no equivalent. Rules about Wattsi
+markup alone (`XREF-SPAN-AUTOLINK`'s `data-x`, `IDL-XREF-SPAN`) then don't apply.
+
 Companion documents:
 [CONTRIBUTING.md](https://github.com/whatwg/html/blob/main/.github/CONTRIBUTING.md),
 the [WHATWG style guide](https://whatwg.org/style-guide), and the spec's guidance on
@@ -45,6 +52,7 @@ and [the event loop](https://html.spec.whatwg.org/#event-loop-for-spec-authors).
 | 8 | Tasks, parallelism, and events | `TASK`, `PAR`, `EVT` |
 | 9 | Exceptions and promises | `EXC`, `PROM` |
 | 10 | Conformance and vocabulary | `CONF`, `VOC` |
+| 11 | More markup and prose rules | `IDL`, `ALGO`, `XREF`, `DEV`, `ELEM` |
 
 ---
 
@@ -608,3 +616,41 @@ Write the relation as an unhyphenated linked predicate (`"<var>a</var> is <span>
 with <var>b</var>"`, `"<span>same origin-domain</span>"`) and hyphenate only when used as an
 attributive adjective (`"a same-origin navigation"`).
 **Example:** [#same-origin](https://html.spec.whatwg.org/#same-origin)
+
+---
+
+## 11. More markup and prose rules
+
+Rules without a section above. IDs matching an analyzer rule are checked by
+`scripts/check_webidl.py` or `scripts/check_algorithms.py`.
+
+- `IDL-XREF-SPAN`: cross-references inside `<pre><code class="idl">` use `<span>`, never
+  `<code>` (IDL is already code). *Correct*: `static <span>Document</span>
+  <span data-x="dom-parseHTMLUnsafe">parseHTMLUnsafe</span>(...)`.
+- `IDL-SINGLE-MEMBER-PER-LINE`, `IDL-NO-VAR`: one attribute, constant, or operation per line; no
+  `<var>` around names in IDL.
+- `ALGO-VAR-IGNORE`: in a multi-algorithm `<div var-scope>`, or for a variable used once (e.g. an
+  unused tuple member), write `<var ignore>x</var>`.
+- `ALGO-ASSERT-SPAN`, `ALGO-LOOP-CONTROL-SPAN`, `VAR-THIS`: `<span>Assert</span>:`,
+  `<span>continue</span>`, `<span>break</span>`, `<span>this</span>`; never bare.
+- `ALGO-NO-NEWLINE-BEFORE-GT`: no newline right before `>` in a tag (write `>attribute</code>`,
+  not `\n>attribute</code>`); don't break between an inline start tag and its text either.
+- `XREF-NEGATIVE-DFN`: link a negative phrase to its own definition, not to the positive one:
+  `<span data-x="concept-n-noscript">scripting is disabled</span>`, not the
+  `concept-n-script` term.
+- `XREF-ENUM-VALUES`: IDL enum values are `"<code data-x="">butt</code>"` in prose; defined actions
+  (`<dfn data-x="...">"Remove"</dfn>`) are referenced as `<span data-x="...">"Remove"</span>`;
+  states and modes are capitalized as defined (`<span>Disabled</span>`).
+- `NAMESPACE-CASING`: `<span>HTML namespace</span>`, `<span>SVG namespace</span>`,
+  `<span>MathML namespace</span>`, `<span>XML namespace</span>`, `<span>XLink namespace</span>`,
+  `<span>XMLNS namespace</span>`: lowercase "namespace".
+- `ALGO-QUALIFIED-INTRO`: for members on several interfaces (e.g. `innerHTML` on `Element` and
+  `ShadowRoot`), qualify the intro: "The `Element` `innerHTML` setter steps are:".
+- `DEV-NESTING`: no `w-dev` or `w-nodev` inside an ancestor already marked `w-nodev`. Dev-visible
+  links to `<dfn>`s inside `w-nodev` content are fine. Use `subdfn` on `<span data-x="...">` for a
+  term whose primary `<dfn>` is omitted with `w-nodev`.
+- `ELEM-DOMINTRO-SYNC`: `domintro` `<dd>`s use present tense ("Returns", "Throws"), never "must",
+  and name every `DOMException` the member can throw. When the normative steps stop or start
+  throwing, update the `domintro`. Check `<p class="warning">` and notes in the section the same
+  way (e.g. a warning that a method "performs no sanitization" after the change adds some).
+
