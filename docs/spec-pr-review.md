@@ -100,13 +100,13 @@ Steer along the way if its choices aren't what you want.
 
 ## What you need
 
-- An AI coding agent that supports skills and subagents, with `spec-pr-review` installed, and
-  `spec-review` for whatwg/html (see [Usage](../README.md#usage)). Mostly used with Claude Code
-  so far.
+- An AI coding agent that supports skills and subagents, with `spec-pr-review` and `spec-review`
+  installed (see [Usage](../README.md#usage)). Mostly used with Claude Code so far.
 - The [GitHub CLI](https://cli.github.com/) (`gh`), logged in.
 - Local checkouts of the spec and of web-platform-tests/wpt. For whatwg/html, also
   [whatwg/html-build](https://github.com/whatwg/html-build) next to it, for lint and build (it needs
-  Docker or a local Wattsi).
+  Docker or a local Wattsi). For Bikeshed specs, the repo's `make` or a local
+  [Bikeshed](https://speced.github.io/bikeshed/).
 - Git 2.45 or later (for `git rebase --empty=stop`), and Python 3.
 - Browsers to run the tests in with `./wpt run`, such as Chrome Canary, Firefox Nightly, or Safari
   Technology Preview: one that implements the feature and one that doesn't. wpt needs

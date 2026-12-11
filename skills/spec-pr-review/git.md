@@ -10,9 +10,9 @@
 - In a clone, set `user.name` and `user.email` from the checkout, and for wpt symlink the
   checkout's `_venv3`. Never push from a clone (its `origin` is the local checkout): fetch back
   and push from the checkout.
-- For HTML, run `spec-review`'s `split_html.py split` in each checkout or clone you or an
-  agent will read, after checking out the state to read, and `concat` before building, diffing,
-  or committing.
+- Where the spec's format file (`spec-review`'s `formats/`) says to split the source, split it
+  in each checkout or clone you or an agent will read, after checking out the state to read, and
+  concatenate before building, diffing, or committing.
 
 ## Names
 

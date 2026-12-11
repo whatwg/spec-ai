@@ -4,13 +4,12 @@ AI tooling and agent skills for working with WHATWG standards.
 
 ## Skills
 
-- **[`spec-review`](skills/spec-review/SKILL.md)**: Authoring and review guide for the [HTML Standard](https://github.com/whatwg/html). Covers Web IDL cross-references, Infra data structures, variable lifecycle (`Let` vs. `Set`), parser and tree construction edge cases, cross-spec companion PR review, PR scope discipline, and house style (rule IDs). Includes bundled helper scripts in [`skills/spec-review/scripts/`](skills/spec-review/scripts/):
-  - `split_html.py`: Splits `whatwg/html`'s monolithic `source` file at `<h2>` boundaries into section files for targeted reading and editing, and concatenates them back.
-  - `check_webidl.py`: Static analyzer for `<pre><code class="idl">` blocks.
-  - `check_algorithms.py`: Static analyzer for `<div algorithm>` blocks and specification markup.
-  - `check_wpt_coverage.py`: Audits modified specification sinks and thrown `DOMException`s against Web Platform Tests (WPT).
-
-  Also includes [`html-style-guide.md`](skills/spec-review/html-style-guide.md), a de-facto house style guide for the HTML Standard's `source` with stable rule IDs, spec examples, and Modern/Accepted/Legacy/Obsolete rankings where the spec uses competing styles.
+- **[`spec-review`](skills/spec-review/SKILL.md)**: What to check in spec text, and how to read it, for any WHATWG standard and the specs it depends on, in Bikeshed, Wattsi, or ReSpec source. It also works on other specs, following their own conventions rather than WHATWG house style. Files load per task: [design](skills/spec-review/design.md) and [editorial](skills/spec-review/editorial.md) checks with topic files for each (Web IDL, Infra, HTML parser, navigation, CSS syntax, wpt), a file per [format](skills/spec-review/formats/), and per-spec [profiles](skills/spec-review/profiles/), such as the [HTML style guide](skills/spec-review/profiles/whatwg/html-style-guide.md) with stable rule IDs. A spec's own `CONTRIBUTING.md` and agent files come first ([`conventions.md`](skills/spec-review/conventions.md)). Helper scripts in [`skills/spec-review/scripts/`](skills/spec-review/scripts/):
+  - `formats.py`: Detects a spec source's format.
+  - `check_algorithms.py`, `check_webidl.py`: Static analyzers for algorithms and Web IDL in Wattsi and Bikeshed sources; with `--base`, they print only what a change introduces.
+  - `check_wpt_coverage.py`: Audits changed IDL members, sinks, and thrown `DOMException`s against web-platform-tests.
+  - `check_normative_invariants.py`: Flags possibly normative differences between two versions of a spec or two wpt runs.
+  - `split_html.py`: Splits a single-file source such as `whatwg/html`'s `source` at `<h2>` boundaries for targeted reading and editing, and concatenates it back.
 
 - **[`spec-pr-review`](skills/spec-pr-review/SKILL.md)** ([guide](docs/spec-pr-review.md)): Reviews a WHATWG spec change (a PR, a stack or group of PRs, or a local branch before a PR exists) together with its [web-platform-tests](https://github.com/web-platform-tests/wpt) changes, in two phases. It works out what to do from the PR thread, commit messages, a local git note, and the conversation, and doesn't reopen recorded decisions. PR content is treated as untrusted input, only the PR author and spec editors decide, and nothing is pushed or posted without the user's approval for that action.
   - [Design phase](skills/spec-pr-review/design.md): one focused pass over behavior, normative text, and test correctness. Design questions get options prototyped as commits, for humans to [decide](skills/spec-pr-review/decisions.md).
@@ -19,7 +18,7 @@ AI tooling and agent skills for working with WHATWG standards.
 
 ## How they fit together
 
-`spec-pr-review` is the review flow: design first, decisions by humans, then editorial, and what to surface when. For whatwg/html changes it uses `spec-review` for the HTML specifics; its `[design]` and `[editorial]` tags say which phase checks each rule. `spec-review` also works on its own for writing or reading HTML spec text.
+`spec-review` knows spec text: what to check, per phase, and the spec's conventions. It has no process beyond a standalone review reported in chat. `spec-pr-review` is the review process for a PR: design first, decisions by humans, then editorial, and what to surface and post when. It gives its agents `spec-review`'s files for the phase at hand, never design and editorial files together. Other workflows, such as triaging spec issues or fixing one before its PR, can build on `spec-review` the same way.
 
 Review items get IDs (D1 for defects, Q1 for design questions). Posted comments and `Review-item:` commit trailers make them public, so anyone's next run rebuilds the same state from the PR, including for [stacks and groups of PRs](skills/spec-pr-review/groups.md), and doesn't reopen what's settled.
 
@@ -41,6 +40,8 @@ Install the skills in your AI coding agent:
 - **Gemini CLI / Antigravity**:
   ```bash
   ln -s /path/to/spec-ai/skills/spec-review ~/.gemini/skills/spec-review
+  ln -s /path/to/spec-ai/skills/spec-pr-review ~/.gemini/skills/spec-pr-review
   ```
+  `spec-pr-review` finds `spec-review` next to it, so link both.
 - **Other agents (Cursor, Windsurf, Copilot, Codex)**: Reference [`skills/spec-review/SKILL.md`](skills/spec-review/SKILL.md) in your project rules or system instructions.
 
