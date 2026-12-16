@@ -19,15 +19,19 @@ if available).
 
 For each observable behavior the change affects, write the old and the new behavior: return
 values, exceptions, events and their order, state, timing, rendering. Also list what is
-deliberately unchanged, and the sibling entry points that share the changed algorithms. Check
-the list against the stated intent, in the description and the commit messages; a mismatch, or a
-change they describe that the diff doesn't make, is a finding. So is an `Editorial:` prefix on a
-commit or title whose change has a behavior delta (a return value, an exception, when an event
-fires or an entry is created): editors and bots skip implementer, test, and documentation checks
-for it. Editors do accept `Editorial:` when the old text had one sensible reading and engines
-agree (an unbound variable that can only mean one thing, arguments in the wrong order); flag it
-only when the fix chooses between plausible readings or changes what a conforming implementation
-does. Everything below is checked against this list. In a scoped run, cover only the scope.
+deliberately unchanged, and the sibling entry points that share the changed algorithms. Keep
+mismatches, judgments, and findings out of this list.
+
+Separately, check the list against the stated intent, in the description and the commit messages;
+a mismatch, or a change they describe that the diff doesn't make, is a finding. So is an
+`Editorial:` prefix on a commit or title whose change has a behavior delta (a return value, an
+exception, when an event fires or an entry is created): editors and bots skip implementer, test,
+and documentation checks for it. Editors do accept `Editorial:` when the old text had one
+sensible reading and engines agree (an unbound variable that can only mean one thing, arguments
+in the wrong order); flag it only when the fix chooses between plausible readings or changes what
+a conforming implementation does. Keep these findings in your own findings list, not in the
+delta list given to §3 reviewers. Everything below is checked against the delta list. In a scoped
+run, cover only the scope.
 
 ## 3. Parallel reviewers
 
@@ -61,7 +65,7 @@ the `check_wpt_coverage.py` output where the format file lists it.
     the browsers and say so; a hand-written page checks a finding but doesn't replace running
     the tests.
   - What to check, coverage and correctness, is in `spec-review`'s `design/wpt.md`. Missing
-    tests it calls optional go in the briefing as optional, not as defects.
+    tests it calls optional go in the briefing as optional, not as test issues.
 - **Cross-spec contracts**: parameters, polarities, sentinels, and anchors agree with companion
   specs and their PRs.
 
@@ -87,11 +91,12 @@ go in the report's "Not this change's" list, never in a posted comment:
 
 Then:
 
-- **Defect** (`D<N>`): wrong behavior with one sensible fix, because the intent is clear and only
-  one behavior fits it. Write the fix, with its tests, as one commit per repo on its own
-  proposal branch ([`git.md`](git.md) §Names), so each can be applied on its own.
-- **Design question** (`Q<N>`): more than one reasonable behavior, or unclear intent. A fix that
-  would change behavior engines agree on is a design question too, and so is one that would
+- **Defect** (`D<N>`): wrong spec behavior with one sensible fix, because the intent is clear and
+  only one behavior fits it. Write the fix, with its tests, as one commit per repo on its own
+  proposal branch ([`git.md`](git.md) §Names), so each can be applied on its own. Say whether
+  it's structural ([`state.md`](state.md) §Ledger).
+- **Design question** (`Q<N>`): more than one reasonable spec behavior, or unclear intent. A fix
+  that would change behavior engines agree on is a design question too, and so is one that would
   reverse a thread outcome (a decision, recorded or not, or an addressed concern): cite it, and
   offer keeping it as an option.
   - Write 2–3 options, lettered a, b, c, including "keep as is" if it's viable. Use the
@@ -104,6 +109,16 @@ Then:
   - For each option, give the tradeoffs: compat, implementer cost, consistency with the
     platform, ergonomics for authors, spec complexity. Don't recommend one, except in "fix all"
     mode ([`decisions.md`](decisions.md)) or when asked, labeled as yours.
+- **Test issue** (`T<N>`): missing tests, wrong assertions, or test-correctness problems (harness
+  error, timeout, inability to fail without the feature) whose fix lands in wpt without changing
+  the spec. Write the fix as one commit on its own proposal branch (`t<N>`), or, if there are
+  multiple reasonable test approaches, prototype them as lettered options (`t<N>-<letter>`) as
+  for a design question.
+
+Before the briefing, check your proposal and prototype commits editorially, so what people see
+and apply is already clean: have one fresh agent review their diffs as in
+[`editorial.md`](editorial.md) §Rounds step 1, run the analyzers the format file lists and
+`./wpt lint`, and fix what they find in those commits.
 
 ## 6. Briefing
 
@@ -120,7 +135,8 @@ Report in chat. This is for the user; a posted comment is much shorter
 - Decided, declined, deferred, and moved items, with where each is recorded, and approvals
   given while items weren't applied ([`state.md`](state.md) §Last design review).
 - The "Not this change's" list.
-- If anything is open: "Editorial review deferred until the design is settled."
+- If a design question or structural defect is open, proposed, or pending: "Editorial review
+  deferred until the design is settled."
 - If §7's conditions hold, offer a redesign.
 
 Then continue with the flow in [`SKILL.md`](SKILL.md): with items to decide, end the briefing

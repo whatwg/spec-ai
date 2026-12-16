@@ -14,7 +14,7 @@ not wpt's `conformance-checkers/`.
 - Don't flag further permutations or option combinations for a covered branch unless one hits a
   distinct untested branch or shows engines diverge; don't demand the Cartesian product of
   independent options. Missing tests for behavior the change doesn't alter are optional, not
-  defects.
+  test issues.
 - New options and modes: test each explicit value, the default (`{}` or omitted), and the
   combinations the change makes interact.
 - Negative tests: exact exception names (`assert_throws_dom("SyntaxError", ...)`), a throw that

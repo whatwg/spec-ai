@@ -12,7 +12,13 @@ change: anything that might be one goes to the ledger, not into a commit.
 - Editorial concerns from the thread ([`state.md`](state.md) §Human concerns).
 - Spec style: `spec-review`'s `conventions.md`, the format file and profiles (with the style
   guide, if any), its `editorial.md`, and the `editorial/` topic files that fit the change.
-- wpt: `spec-review`'s `editorial/wpt.md`.
+- wpt: `spec-review`'s `editorial/wpt.md`, except test files that a proposed fix or option
+  changes (`git diff --name-only` of its commits): leave those to the fix, which was checked
+  when it was written ([`design.md`](design.md) §5), and record them as skipped
+  ([`state.md`](state.md) §Local record).
+
+After an earlier editorial pass, this one covers only what changed since the heads that pass
+covers, and the files it skipped whose item is no longer proposed.
 
 Test pass conditions and coverage belong to the design phase.
 
@@ -63,8 +69,8 @@ At most 3. Each round:
    Revert any change that fails a check unless you can show it's editorial.
 
 Anything normative that a reviewer or a check turns up (including a real problem a reverted
-change exposed) isn't fixed here. Verify it, then add it to the ledger as a defect or question,
-as in [`design.md`](design.md) §5; the flow takes it to the design steps next.
+change exposed) isn't fixed here. Verify it, then add it to the ledger as a defect, question, or
+test issue, as in [`design.md`](design.md) §5; the flow takes it to the design steps next.
 
 Stop when a round finds nothing to fix, or after the third round; then say if it didn't
 converge.

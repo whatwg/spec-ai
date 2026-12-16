@@ -15,15 +15,17 @@ without your yes.
    and doesn't reopen what's been decided.
 3. The design review checks behavior, normative text, and tests. Several fresh reviewers each
    take one angle, the agent runs the tests in browsers, and it reproduces every finding itself
-   before it reports one. You get a short briefing of defects (D1, D2, …), each with a proposed
-   fix, and design questions (Q1, …), each with options that are prototyped as branches with
-   spec text and tests.
+   before it reports one. You get a short briefing of defects (D1, D2, …) and test issues (T1,
+   …), each with a proposed fix, and design questions (Q1, …), each with options that are
+   prototyped as branches with spec text and tests.
 4. You answer in one reply, in any form: "D1 apply, Q1 b, leave Q2 open". The fixes you choose
    become commits.
-5. Once nothing is left open, an editorial pass fixes wording, markup, and style, and checks that
-   none of it changes behavior. If you leave something open, it waits for that.
+5. Once no design question or defect that would restructure the text is left open, an editorial
+   pass fixes wording, markup, and style, and checks that none of it changes behavior. Other
+   defects and test issues don't hold it back.
 6. The agent drafts a short status comment for the PR, collapsed under "AI feedback (N new
-   items)", and asks for edits ("ok" to approve the draft). Then it asks to post, and you can
+   items)": what's left for the contributor, for reviewers, test issues, and what's been done.
+   It asks for edits ("ok" to approve the draft). Then it asks to post, and you can
    reply with your own words to put above it, "post", or "cancel". It asks before each push and
    post, saying what goes where. The comment ends with a collapsed "Reviewed commits" line, so
    the next review (yours, or another editor's) knows what's already covered.
@@ -87,9 +89,9 @@ reads replies like any human review.
 - "spec review &lt;PR or branch&gt;": does whatever step is next (design review, applying
   decisions, or editorial).
 - "design only", "editorial only", "editorial first".
-- "interactive": asks about one item at a time. "fix defects" applies every proposed defect fix,
-  and "fix all" also picks an option for each question. The agent's own picks are proposals until
-  you confirm them.
+- "interactive": asks about one item at a time. "fix defects" applies every proposed defect and
+  test issue fix, and "fix all" also picks an option for each question. The agent's own picks
+  are proposals until you confirm them.
 - "redesign": an independent rewrite of the change from scratch, compared against the change. It's
   expensive: use it when fixes keep adding special cases. The agent offers one when it sees that,
   and runs it only if you agree.

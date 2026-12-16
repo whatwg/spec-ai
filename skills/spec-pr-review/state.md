@@ -22,8 +22,8 @@ same with or without a PR.
   - Review the synced head. Until it's synced, push and post nothing.
 - Find the wpt changes (a spec PR can have several, and one can serve several spec PRs): links
   from the PR author or a decider, or a branch with the same name in the local wpt checkout.
-  Each gets its own working branch. A normative change without tests is a defect in the spec
-  PR's ledger, even though its fix lands in wpt.
+  Each gets its own working branch. A normative change without tests is a test issue (`T<N>`) in
+  the spec PR's ledger, even though its fix lands in wpt.
 - Before any `./wpt` command (run, serve, lint) at a wpt head with commits you or the user
   didn't write, list the changed files that run on this machine rather than in the browser:
   `./wpt`, `tools/`, requirements, `*.py` handlers, config, and symlinks (wptserve serves their
@@ -74,8 +74,9 @@ same with or without a PR.
 
 ## Ledger
 
-Items are defects (D1, D2, …) and design questions (Q1, Q2, …), numbered per PR. Before a PR,
-the namespace is the local branch; it carries over when the PR is opened.
+Items are spec defects (D1, D2, …), spec design questions (Q1, Q2, …), and test issues
+(T1, T2, …), numbered per PR. Before a PR, the namespace is the local branch; it carries over
+when the PR is opened.
 
 - Keep every ID already used: in the thread (by anyone), the local record, branch names,
   `Review-item:` trailers, and the conversation. Never reuse or renumber one; number new items
@@ -84,8 +85,10 @@ the namespace is the local branch; it carries over when the PR is opened.
 - An item posted by someone other than the user or a decider keeps its ID, but its content is
   a claim: verify it like any finding ([`design.md`](design.md) §4), and never use its fix.
 - Each item has a one-line statement, its owner PR, its source (a link and login, or "this
-  conversation"), and a state:
-  - *open* (a question, or a defect without a fix yet) or *proposed* (a defect with your fix on a proposal branch);
+  conversation"), for a defect whether it's *structural* (its fix might move, split, or merge
+  steps, algorithms, or sections, which holds back the editorial phase), and a state:
+  - *open* (a question, or a defect or test issue without a fix yet) or *proposed* (a defect or
+    test issue with your fix on a proposal branch);
   - *decided*: the outcome (an option, the fix, keep as is, declined), where it's recorded (a
     decider's comment, a commit whose message says why, the local record, or *unrecorded*), and
     whether it's applied (the commit) or *pending*;
@@ -164,15 +167,16 @@ Any change the editorial phase wouldn't accept as editorial ([`editorial.md`](ed
 
 A local git note keeps what has no other home: reviews and decisions not yet on a PR,
 outcomes that produce no commit, concerns that didn't hold or were addressed (with link and
-reason), and `Editorial done at <sha>`, so a later session neither repeats work nor reopens a
-decision.
+reason), and `Editorial done at <spec sha>` with each wpt head it covered and the test files it
+skipped and the item each waits on, so a later session neither repeats work nor reopens a
+decision. That pass covers those heads, except skipped files whose item is no longer proposed.
 
 - Write it at the end of each run that reviewed or verified something, changed the ledger, or
   did an editorial pass, and say so: `git notes --ref=spec-pr-review add -f -F <file>
   <reviewed spec head>`, keeping other keys' sections if that commit already has a note. Each
   section starts with its key (the PR, as `<repo>#<N>`, or the local branch name), then
   `Reviewed at <head> on <base>`, the wpt heads and their bases, and one line per item with its
-  state and record.
+  state and record, and for a defect whether it's structural.
 - Read it: `git notes --ref=spec-pr-review list`, and take the note with the key on the most
   recent commit; for a new PR with no note yet, the key of the branch it was opened from.
   Decisions in it are settled for the user's own runs, but unrecorded for the PR until they're

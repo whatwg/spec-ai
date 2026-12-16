@@ -24,7 +24,8 @@ is keyed by that wpt PR (`wpt-<N>/fixes`), since one wpt PR can serve several sp
 
 - `fixes`: the working branch for someone else's PR;
 - `d<N>`: the proposed fix for defect `D<N>`;
-- `q<N>-<letter>`: option `<letter>` of question `Q<N>`.
+- `q<N>-<letter>`: option `<letter>` of question `Q<N>`;
+- `t<N>` (or `t<N>-<letter>`): the proposed fix (or option `<letter>`) for test issue `T<N>`.
 
 If a name is taken, add a numeric suffix.
 
@@ -43,9 +44,10 @@ If a name is taken, add a numeric suffix.
 
 ## Proposal and prototype branches
 
-- Start them from the working branch, one commit per defect, and commits (spec and tests) per
-  option. In wpt, that's the working branch of the wpt PR the fix changes; for new test files,
-  the wpt PR that tests the same part of the change, or the wpt base if there's none.
+- Start them from the working branch, one commit per defect or test issue, and commits (spec and
+  tests) per option. In wpt, that's the working branch of the wpt PR the fix changes; for new
+  test files, the wpt PR that tests the same part of the change, or the wpt base if there's
+  none.
 - When the working branch moves (new commits, a force-push), rebase them onto it. If that
   conflicts in normative text or tests, don't resolve it by hand: rebuild the fix or option on
   the new head, verify it again, and say so.

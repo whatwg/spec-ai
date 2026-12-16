@@ -9,7 +9,8 @@ a mode (e.g. "apply all"), list what each mode would do here and ask.
   or leave open` and `Q2: a, b, c, or leave open`. The user answers in one reply, in
   any form; items they don't mention stay as they are.
 - *interactive*: ask about one item at a time, with the same choices.
-- *fix defects*: apply every proposed defect fix, and ask about questions as in *ask*.
+- *fix defects*: apply every proposed defect (`D<N>`) and test issue (`T<N>`) fix, and ask
+  about questions as in *ask*.
 - *fix all*: also apply, for each question, the option you'd pick, with one line on why.
 
 Bulk modes skip items first raised by anyone other than the user or a decider, unless the user
@@ -53,5 +54,5 @@ only items the user has seen in this conversation's briefing or list.
 - Have one fresh agent check the applied commits against the delta list (reporting only problems
   the commits introduce or leave unfixed), and rerun the affected tests. Fix problems in your own
   commits with fixups ([`git.md`](git.md)); anything that needs a decision is a new item.
-- Update the ledger, then continue with the flow in [`SKILL.md`](SKILL.md); with nothing open or
-  proposed, that's the editorial phase, in the same run.
+- Update the ledger, then continue with the flow in [`SKILL.md`](SKILL.md) in the same run;
+  that's the editorial phase once nothing holds it back.
