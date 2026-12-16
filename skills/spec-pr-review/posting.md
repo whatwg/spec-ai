@@ -92,7 +92,8 @@ this review ("1 new item", "no new items"). If the user's own instructions alrea
 in a `<details>`, theirs replaces this one. Editing a comment keeps its commentary and N unless
 the user changes them.
 
-The draft: group items into these sections (omitting any empty section):
+The draft starts with `Reviewed using spec-pr-review ([docs](https://github.com/whatwg/spec-ai/blob/main/docs/spec-pr-review.md#if-a-review-lands-on-your-pr)).`,
+then groups items into these sections, omitting empty ones:
 
 - **Todo for contributor**: spec items (`D<N>`, `Q<N>`) needing the author's action (open defects,
   unapplied proposed fixes, open questions needing the author's input or fix, or applied items
@@ -169,8 +170,8 @@ Also:
   ```
 
   Later runs rely on this line; if the user's edit removes it, say so.
-- After a design review that found nothing, the AI feedback is "No design issues found.",
-  editorial review under **Todo for reviewer** or **What has been done**, and that
+- After a design review that found nothing, the AI feedback is the docs line, "No design issues
+  found.", editorial review under **Todo for reviewer** or **What has been done**, and that
   `<details>`.
 - In a group, see [`groups.md`](groups.md) §Posting.
 
