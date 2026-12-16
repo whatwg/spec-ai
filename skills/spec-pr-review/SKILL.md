@@ -46,8 +46,8 @@ design first, editorial once the design is settled.
 - [`groups.md`](groups.md): when the PR is part of a stack or group (see `state.md`).
 - For what to check in the spec text and tests, and how to read the spec's format, the
   `spec-review` skill (`../spec-review/` from this skill's directory): its `conventions.md`, the
-  spec's format file and profiles, and per phase its `design*` or `editorial*` files. Never give a
-  design-phase reviewer or verifier the editorial files, or the reverse.
+  spec's format file and profiles, and per phase its `design*` or `editorial*` files. Never give
+  one reviewer or verifier both the design and the editorial files.
 - For running tests, the `wpt` skill if it's installed.
 
 ## Commands
@@ -70,16 +70,14 @@ design first, editorial once the design is settled.
    - **Apply**: items decided but not applied: [`decisions.md`](decisions.md).
    - **Decide**: items open or proposed: [`decisions.md`](decisions.md). If the user isn't a
      decider, this only picks what to propose, and the items then wait on the deciders.
-   - **Editorial**: when no design question (`Q<N>`) or structural spec defect (`D<N>` whose fix
-     might change the structure of the spec text) is open, proposed, or unapplied (minor defects
-     and open test issues `T<N>` don't block spec editorial review), unless a spec editorial pass
-     already covers the head ([`state.md`](state.md) §Local record): [`editorial.md`](editorial.md).
-3. After each step, go back to 2 in the same run. Stop when no step applies, when the user's
-   decisions are needed before proceeding, or when only items waiting on someone else remain
-   (then list who) and spec editorial review is already done or blocked on structural spec items.
-   Items the user left open or chose not to apply this run wait on the user; minor defects and
-   open test issues (`T<N>`) don't stop spec editorial review. Items applied but awaiting others'
-   confirmation don't block. If no step applies, say there's nothing to do.
+   - **Editorial**: no design question or structural defect is open, proposed, or pending
+     ([`state.md`](state.md) §Ledger), and no editorial pass covers the current spec and wpt
+     heads ([`state.md`](state.md) §Local record): [`editorial.md`](editorial.md). Other defects
+     and test issues don't hold it back.
+3. After each step, go back to 2 in the same run. Stop when no step applies or the user's
+   decisions are needed, and list who each remaining item waits on. Items the user left open or
+   chose not to apply this run wait on the user; items applied but awaiting others' confirmation
+   wait on no one. If no step applied, say there's nothing to do.
 4. Wait until every agent and test run you started has reported and its findings are verified;
    check their status rather than relying on a notification. A briefing written before then
    says what's still running and isn't final. Then finish ([`git.md`](git.md) §Finish), report,
@@ -91,7 +89,7 @@ Overrides: "design only" or "spec design review" (no editorial phase); "editoria
 editorial review" (skip the design steps and say which items are still open); "editorial first"
 (editorial phase, then the flow); "redesign" (a design review with [`design.md`](design.md) §7);
 "from scratch" (review the whole change, ignoring coverage from before this run: every source in
-[`state.md`](state.md) §Last design review, `Editorial done at <sha>`, and confirmations that a
+[`state.md`](state.md) §Last design review, `Editorial done at …`, and confirmations that a
 commit applies a decision; decisions stay settled, new items get IDs after the highest one used
 ([`state.md`](state.md) §Ledger), and the review checks those commits). Mode words
 ("interactive", "fix defects", "fix all") are in [`decisions.md`](decisions.md).

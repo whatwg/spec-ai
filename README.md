@@ -20,7 +20,7 @@ AI tooling and agent skills for working with WHATWG standards.
 
 `spec-review` knows spec text: what to check, per phase, and the spec's conventions. It has no process beyond a standalone review reported in chat. `spec-pr-review` is the review process for a PR: design first, decisions by humans, then editorial, and what to surface and post when. It gives its agents `spec-review`'s files for the phase at hand, never design and editorial files together. Other workflows, such as triaging spec issues or fixing one before its PR, can build on `spec-review` the same way.
 
-Review items get IDs (D1 for defects, Q1 for design questions). Posted comments and `Review-item:` commit trailers make them public, so anyone's next run rebuilds the same state from the PR, including for [stacks and groups of PRs](skills/spec-pr-review/groups.md), and doesn't reopen what's settled.
+Review items get IDs (D1 for defects, Q1 for design questions, T1 for test issues). Posted comments and `Review-item:` commit trailers make them public, so anyone's next run rebuilds the same state from the PR, including for [stacks and groups of PRs](skills/spec-pr-review/groups.md), and doesn't reopen what's settled.
 
 To get started, or to respond to a review on your PR without using the skill, see the [`spec-pr-review` guide](docs/spec-pr-review.md).
 

@@ -54,6 +54,5 @@ only items the user has seen in this conversation's briefing or list.
 - Have one fresh agent check the applied commits against the delta list (reporting only problems
   the commits introduce or leave unfixed), and rerun the affected tests. Fix problems in your own
   commits with fixups ([`git.md`](git.md)); anything that needs a decision is a new item.
-- Update the ledger, then continue with the flow in [`SKILL.md`](SKILL.md); with no design
-  questions (`Q<N>`) or structural spec defects (`D<N>`) open or proposed, that's the editorial
-  phase (for the spec if test issues `T<N>` remain open), in the same run.
+- Update the ledger, then continue with the flow in [`SKILL.md`](SKILL.md) in the same run;
+  that's the editorial phase once nothing holds it back.

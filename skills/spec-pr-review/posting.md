@@ -99,15 +99,15 @@ The draft: group items into these sections (omitting any empty section):
   awaiting the author's confirmation).
 - **Todo for reviewer**: spec items (`D<N>`, `Q<N>`) needing a reviewer's or editor's decision or
   confirmation (open questions awaiting an editor's choice, or `Applied in <sha>, would like
-  confirmation from <people>`), and spec editorial review if still pending (e.g. `Spec editorial
-  review (waiting on Q1).` or `Spec editorial review.`).
+  confirmation from <people>`), and editorial review if still pending (e.g. `Editorial review
+  (waiting on Q1).` or `Editorial review.`).
 - **Test issues**: `T<N>` items in their own section, with open or unapplied test issues first
   (noting who they wait on) and resolved test issues after them (in a `<details>` if there are
   also open ones).
 - **What has been done**: resolved spec items (`Fixed in <sha>`, `Kept as is`, `Declined`,
-  `Dropped`, `Deferred to #<N>`, `Moved to #<N> Q<M>`), and spec editorial review if completed
-  (`Spec editorial review completed at <sha>.`). Put items already resolved before this review in
-  a `<details>` for book-keeping when there are newly resolved items too.
+  `Dropped`, `Deferred to #<N>`, `Moved to #<N> Q<M>`), and editorial review if completed
+  (`Editorial review done at <sha>.`). Put items already resolved before this review in a
+  `<details>` for book-keeping when there are newly resolved items too.
 
 Within each section, put items first raised in this review first; items already raised on the
 thread link the comments that raised them. For each item:
@@ -169,9 +169,9 @@ Also:
   ```
 
   Later runs rely on this line; if the user's edit removes it, say so.
-- After a design review that found nothing, the AI feedback is "No design issues found.", with
-  spec editorial review listed under **Todo for reviewer** (if pending) or **What has been done**
-  (if completed), and that `<details>`.
+- After a design review that found nothing, the AI feedback is "No design issues found.",
+  editorial review under **Todo for reviewer** or **What has been done**, and that
+  `<details>`.
 - In a group, see [`groups.md`](groups.md) §Posting.
 
 ## Shared infra

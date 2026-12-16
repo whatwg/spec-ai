@@ -19,9 +19,8 @@ if available).
 
 For each observable behavior the change affects, write the old and the new behavior: return
 values, exceptions, events and their order, state, timing, rendering. Also list what is
-deliberately unchanged, and the sibling entry points that share the changed algorithms. Keep this
-list factual—old and new behavior, unchanged behavior, and sibling entry points only—with no
-mismatches, judgments, or findings in it.
+deliberately unchanged, and the sibling entry points that share the changed algorithms. Keep
+mismatches, judgments, and findings out of this list.
 
 Separately, check the list against the stated intent, in the description and the commit messages;
 a mismatch, or a change they describe that the diff doesn't make, is a finding. So is an
@@ -66,7 +65,7 @@ the `check_wpt_coverage.py` output where the format file lists it.
     the browsers and say so; a hand-written page checks a finding but doesn't replace running
     the tests.
   - What to check, coverage and correctness, is in `spec-review`'s `design/wpt.md`. Missing
-    tests it calls optional go in the briefing as optional, not as defects.
+    tests it calls optional go in the briefing as optional, not as test issues.
 - **Cross-spec contracts**: parameters, polarities, sentinels, and anchors agree with companion
   specs and their PRs.
 
@@ -94,7 +93,8 @@ Then:
 
 - **Defect** (`D<N>`): wrong spec behavior with one sensible fix, because the intent is clear and
   only one behavior fits it. Write the fix, with its tests, as one commit per repo on its own
-  proposal branch ([`git.md`](git.md) §Names), so each can be applied on its own.
+  proposal branch ([`git.md`](git.md) §Names), so each can be applied on its own. Say whether
+  it's structural ([`state.md`](state.md) §Ledger).
 - **Design question** (`Q<N>`): more than one reasonable spec behavior, or unclear intent. A fix
   that would change behavior engines agree on is a design question too, and so is one that would
   reverse a thread outcome (a decision, recorded or not, or an addressed concern): cite it, and
@@ -115,6 +115,11 @@ Then:
   multiple reasonable test approaches, prototype them as lettered options (`t<N>-<letter>`) as
   for a design question.
 
+Before the briefing, check your proposal and prototype commits editorially, so what people see
+and apply is already clean: have one fresh agent review their diffs as in
+[`editorial.md`](editorial.md) §Rounds step 1, run the analyzers the format file lists and
+`./wpt lint`, and fix what they find in those commits.
+
 ## 6. Briefing
 
 Report in chat. This is for the user; a posted comment is much shorter
@@ -130,10 +135,8 @@ Report in chat. This is for the user; a posted comment is much shorter
 - Decided, declined, deferred, and moved items, with where each is recorded, and approvals
   given while items weren't applied ([`state.md`](state.md) §Last design review).
 - The "Not this change's" list.
-- If any design question (`Q<N>`) or structural defect (`D<N>` whose fix might change the
-  structure of the spec text) is open, proposed, or pending: "Spec editorial review deferred
-  until the design is settled." (Minor defects and open test issues `T<N>` do not defer spec
-  editorial review.)
+- If a design question or structural defect is open, proposed, or pending: "Editorial review
+  deferred until the design is settled."
 - If §7's conditions hold, offer a redesign.
 
 Then continue with the flow in [`SKILL.md`](SKILL.md): with items to decide, end the briefing

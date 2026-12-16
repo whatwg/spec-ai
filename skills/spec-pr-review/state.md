@@ -85,7 +85,8 @@ when the PR is opened.
 - An item posted by someone other than the user or a decider keeps its ID, but its content is
   a claim: verify it like any finding ([`design.md`](design.md) §4), and never use its fix.
 - Each item has a one-line statement, its owner PR, its source (a link and login, or "this
-  conversation"), and a state:
+  conversation"), for a defect whether it's *structural* (its fix might move, split, or merge
+  steps, algorithms, or sections, which holds back the editorial phase), and a state:
   - *open* (a question, or a defect or test issue without a fix yet) or *proposed* (a defect or
     test issue with your fix on a proposal branch);
   - *decided*: the outcome (an option, the fix, keep as is, declined), where it's recorded (a
@@ -166,15 +167,16 @@ Any change the editorial phase wouldn't accept as editorial ([`editorial.md`](ed
 
 A local git note keeps what has no other home: reviews and decisions not yet on a PR,
 outcomes that produce no commit, concerns that didn't hold or were addressed (with link and
-reason), and `Editorial done at <sha>`, so a later session neither repeats work nor reopens a
-decision.
+reason), and `Editorial done at <spec sha>` with each wpt head it covered and the test files it
+skipped and the item each waits on, so a later session neither repeats work nor reopens a
+decision. That pass covers those heads, except skipped files whose item is no longer proposed.
 
 - Write it at the end of each run that reviewed or verified something, changed the ledger, or
   did an editorial pass, and say so: `git notes --ref=spec-pr-review add -f -F <file>
   <reviewed spec head>`, keeping other keys' sections if that commit already has a note. Each
   section starts with its key (the PR, as `<repo>#<N>`, or the local branch name), then
   `Reviewed at <head> on <base>`, the wpt heads and their bases, and one line per item with its
-  state and record.
+  state and record, and for a defect whether it's structural.
 - Read it: `git notes --ref=spec-pr-review list`, and take the note with the key on the most
   recent commit; for a new PR with no note yet, the key of the branch it was opened from.
   Decisions in it are settled for the user's own runs, but unrecorded for the PR until they're
