@@ -326,19 +326,19 @@ followed by `<dd><p>…</p></dd>` written in non-normative present tense (`"Retu
 Wrap every algorithm (including single-sentence algorithms) in `<div algorithm>` with no attribute
 value, and follow [Infra's algorithm declaration](https://infra.spec.whatwg.org/#algorithm-declaration)
 and [parameter](https://infra.spec.whatwg.org/#algorithm-params) conventions:
-- **Declaration:** `<p>To <dfn>name</dfn>, given a TYPE <var>x</var>, an optional TYPE <var>y</var> (default VALUE):</p>` (a comma before `"given"` is optional; nullable types are `"TYPE-or-null"`; omit the type only when the `<var>` name makes it obvious).
-- **Optional arguments:** list after required parameters with `(default VALUE)` (booleans default to `false`), or test inside the steps with `"If <var>y</var> was not given"`.
+- **Declaration:** `<p>To <dfn>name</dfn>, given <var>x</var> (a TYPE) and <var>y</var> (a TYPE or null):</p>`: the name, then the type in parentheses, alternatives joined by `"or"`, and nothing else in the parentheses (a comma before `"given"` is optional; a parameter that reads as part of the name follows it directly or after a preposition, as in `"To <dfn>abort the image request</dfn> for <var>imageRequest</var> (an <span>image request</span> or null):"`; omit the type when the `<var>` name or context makes it obvious, when the parameter is a role rather than a type (a list item, a map key, a condition), or when there's no type to name (Infra has no number type yet), and don't flag those).
+- **Optional arguments:** list after required parameters, either as `<var>y</var> (a TYPE) with default VALUE` without `"optional"` (booleans default to `false`), or as `an optional <var>y</var> (a TYPE)` tested inside the steps with `"If <var>y</var> was not given"`.
 - **Return type:** when the return type is not obvious from the `Return` steps, end the preamble with Infra's `"…, perform the following steps. They return a TYPE or failure."` (`"…, run these steps. They return …"` is Accepted; `"It returns"` is Legacy).
 - **External hooks:** when implementing a hook defined in another spec (e.g. DOM `insertion steps`), link the hook with `<span>` instead of `<dfn>`.
-**Infra:** [§algorithm declaration](https://infra.spec.whatwg.org/#algorithm-declaration) · [§algorithm parameters](https://infra.spec.whatwg.org/#algorithm-params) (HTML adds `<div algorithm>`, `"TYPE-or-null"`, and `"…, run these steps:"` for event/attribute hooks)
-**Example:** [#light-dismiss-open-dialogs](https://html.spec.whatwg.org/#light-dismiss-open-dialogs) · [#parse-a-url](https://html.spec.whatwg.org/#parse-a-url)
+**Infra:** [§algorithm declaration](https://infra.spec.whatwg.org/#algorithm-declaration) · [§algorithm parameters](https://infra.spec.whatwg.org/#algorithm-params) (HTML adds `<div algorithm>` and `"…, run these steps:"` for event/attribute hooks)
+**Example:** [#fetch-a-single-module-script](https://html.spec.whatwg.org/#fetch-a-single-module-script)
 ```html
-  <p>To <dfn>light dismiss open dialogs</dfn>, given a <code>PointerEvent</code> <var>event</var>:</p>
+  <p>To <dfn>fetch a single module script</dfn>, given <var>url</var> (a <span>URL</span>), …
 ```
 > **Branch**
 > 1. **Modern** — `"To <dfn>…</dfn>, given …:"` (or `"…, perform the following steps. They return …."`).
 > 2. **Accepted** — `"…, run these steps. They return …."`, `"…, perform the following steps:"`, and `"…, run these steps:"` on non-`<dfn>` hook preambles (`"Whenever X's attribute is added or removed, run these steps:"`).
-> 3. **Legacy** — `"…, run the following steps:"`, `"the user agent must run the following steps"`, `"When the user agent is to <dfn>…</dfn>, it must…"`.
+> 3. **Legacy** — `"given a TYPE <var>x</var>"`, `"TYPE-or-null"`, `"(default VALUE)"`, `"…, run the following steps:"`, `"the user agent must run the following steps"`, `"When the user agent is to <dfn>…</dfn>, it must…"`.
 
 ### `ALG-ASSERT` — `<span>Assert</span>: condition.`
 Write assertions as `<span>Assert</span>: ….` with `<span>` around `Assert`, never bare `Assert:`.
