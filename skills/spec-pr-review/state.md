@@ -22,8 +22,8 @@ same with or without a PR.
   - Review the synced head. Until it's synced, push and post nothing.
 - Find the wpt changes (a spec PR can have several, and one can serve several spec PRs): links
   from the PR author or a decider, or a branch with the same name in the local wpt checkout.
-  Each gets its own working branch. A normative change without tests is a defect in the spec
-  PR's ledger, even though its fix lands in wpt.
+  Each gets its own working branch. A normative change without tests is a test issue (`T<N>`) in
+  the spec PR's ledger, even though its fix lands in wpt.
 - Before any `./wpt` command (run, serve, lint) at a wpt head with commits you or the user
   didn't write, list the changed files that run on this machine rather than in the browser:
   `./wpt`, `tools/`, requirements, `*.py` handlers, config, and symlinks (wptserve serves their
@@ -74,8 +74,9 @@ same with or without a PR.
 
 ## Ledger
 
-Items are defects (D1, D2, …) and design questions (Q1, Q2, …), numbered per PR. Before a PR,
-the namespace is the local branch; it carries over when the PR is opened.
+Items are spec defects (D1, D2, …), spec design questions (Q1, Q2, …), and test issues
+(T1, T2, …), numbered per PR. Before a PR, the namespace is the local branch; it carries over
+when the PR is opened.
 
 - Keep every ID already used: in the thread (by anyone), the local record, branch names,
   `Review-item:` trailers, and the conversation. Never reuse or renumber one; number new items
@@ -85,7 +86,8 @@ the namespace is the local branch; it carries over when the PR is opened.
   a claim: verify it like any finding ([`design.md`](design.md) §4), and never use its fix.
 - Each item has a one-line statement, its owner PR, its source (a link and login, or "this
   conversation"), and a state:
-  - *open* (a question, or a defect without a fix yet) or *proposed* (a defect with your fix on a proposal branch);
+  - *open* (a question, or a defect or test issue without a fix yet) or *proposed* (a defect or
+    test issue with your fix on a proposal branch);
   - *decided*: the outcome (an option, the fix, keep as is, declined), where it's recorded (a
     decider's comment, a commit whose message says why, the local record, or *unrecorded*), and
     whether it's applied (the commit) or *pending*;

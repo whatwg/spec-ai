@@ -87,18 +87,30 @@ user owns the comment:
 
 Content: the user's commentary, if any, then everything you drafted in one
 `<details><summary>AI feedback (<N> new items)</summary>`, closed at the very end, after the
-"Reviewed commits" `<details>`. N counts the defects and questions first raised in this review
-("1 new item", "no new items"). If the user's own instructions already put the comment in a
-`<details>`, theirs replaces this one. Editing a comment keeps its commentary and N unless the
-user changes them.
+"Reviewed commits" `<details>`. N counts the defects, questions, and test issues first raised in
+this review ("1 new item", "no new items"). If the user's own instructions already put the comment
+in a `<details>`, theirs replaces this one. Editing a comment keeps its commentary and N unless
+the user changes them.
 
-The draft: a short status update, then what needs input. If a fix isn't on the spec or wpt PR
-branches yet, or a question is open, the first line says which, naming each ID's kind, e.g.
-"Proposed fixes for defects D1 and D2 aren't applied yet. Option b for question Q1 isn't
-applied yet. Question Q2 is open." Put items first raised in this review first; items
-already raised on the thread go after them in a `<details>`, for book-keeping, each linking the
-comments that raised it. When there are both, start the new ones with "New in this review:".
-For each item:
+The draft: group items into these sections (omitting any empty section):
+
+- **Todo for contributor**: spec items (`D<N>`, `Q<N>`) needing the author's action (open defects,
+  unapplied proposed fixes, open questions needing the author's input or fix, or applied items
+  awaiting the author's confirmation).
+- **Todo for reviewer**: spec items (`D<N>`, `Q<N>`) needing a reviewer's or editor's decision or
+  confirmation (open questions awaiting an editor's choice, or `Applied in <sha>, would like
+  confirmation from <people>`), and spec editorial review if still pending (e.g. `Spec editorial
+  review (waiting on Q1).` or `Spec editorial review.`).
+- **Test issues**: `T<N>` items in their own section, with open or unapplied test issues first
+  (noting who they wait on) and resolved test issues after them (in a `<details>` if there are
+  also open ones).
+- **What has been done**: resolved spec items (`Fixed in <sha>`, `Kept as is`, `Declined`,
+  `Dropped`, `Deferred to #<N>`, `Moved to #<N> Q<M>`), and spec editorial review if completed
+  (`Spec editorial review completed at <sha>.`). Put items already resolved before this review in
+  a `<details>` for book-keeping when there are newly resolved items too.
+
+Within each section, put items first raised in this review first; items already raised on the
+thread link the comments that raised them. For each item:
 
 - the ID with a colon, not bold (e.g. "Q1: …"), and the problem with a short concrete case;
   for an item someone else raised, link their comments and name them without `@`;
@@ -157,8 +169,9 @@ Also:
   ```
 
   Later runs rely on this line; if the user's edit removes it, say so.
-- After a design review that found nothing, the AI feedback is just "No design issues found."
-  and that `<details>`.
+- After a design review that found nothing, the AI feedback is "No design issues found.", with
+  spec editorial review listed under **Todo for reviewer** (if pending) or **What has been done**
+  (if completed), and that `<details>`.
 - In a group, see [`groups.md`](groups.md) §Posting.
 
 ## Shared infra

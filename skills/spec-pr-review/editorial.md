@@ -12,7 +12,9 @@ change: anything that might be one goes to the ledger, not into a commit.
 - Editorial concerns from the thread ([`state.md`](state.md) §Human concerns).
 - Spec style: `spec-review`'s `conventions.md`, the format file and profiles (with the style
   guide, if any), its `editorial.md`, and the `editorial/` topic files that fit the change.
-- wpt: `spec-review`'s `editorial/wpt.md`.
+- wpt: `spec-review`'s `editorial/wpt.md`. If test issues (`T<N>`) are still open, skip wpt
+  editorial review (and wpt baseline/rerun checks below) and run the editorial phase on the
+  spec only.
 
 Test pass conditions and coverage belong to the design phase.
 

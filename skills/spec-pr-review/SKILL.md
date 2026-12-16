@@ -70,12 +70,16 @@ design first, editorial once the design is settled.
    - **Apply**: items decided but not applied: [`decisions.md`](decisions.md).
    - **Decide**: items open or proposed: [`decisions.md`](decisions.md). If the user isn't a
      decider, this only picks what to propose, and the items then wait on the deciders.
-   - **Editorial**: otherwise, unless an editorial pass already covers the head
-     ([`state.md`](state.md) §Local record): [`editorial.md`](editorial.md).
-3. After each step, go back to 2 in the same run. Stop when the editorial phase is done, when
-   the user's decisions are needed, or when items wait on someone else (then list who). Items
-   the user left open or chose not to apply this run wait on the user. Items applied but
-   awaiting others' confirmation don't block. If no step applies, say there's nothing to do.
+   - **Editorial**: when no design question (`Q<N>`) or structural spec defect (`D<N>` whose fix
+     might change the structure of the spec text) is open, proposed, or unapplied (minor defects
+     and open test issues `T<N>` don't block spec editorial review), unless a spec editorial pass
+     already covers the head ([`state.md`](state.md) §Local record): [`editorial.md`](editorial.md).
+3. After each step, go back to 2 in the same run. Stop when no step applies, when the user's
+   decisions are needed before proceeding, or when only items waiting on someone else remain
+   (then list who) and spec editorial review is already done or blocked on structural spec items.
+   Items the user left open or chose not to apply this run wait on the user; minor defects and
+   open test issues (`T<N>`) don't stop spec editorial review. Items applied but awaiting others'
+   confirmation don't block. If no step applies, say there's nothing to do.
 4. Wait until every agent and test run you started has reported and its findings are verified;
    check their status rather than relying on a notification. A briefing written before then
    says what's still running and isn't final. Then finish ([`git.md`](git.md) §Finish), report,
