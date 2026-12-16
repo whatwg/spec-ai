@@ -47,9 +47,10 @@ checks is a design finding, not an editorial one.
   of distant text. It hides the real change, conflicts with other PRs, and risks normative
   regressions.
 - In text the change does touch, fix bugs, markup mistakes, and forms the profile calls Obsolete
-  rather than perpetuating them. Rewriting Legacy or Accepted style is optional; a single step
-  added to a Legacy algorithm follows the surrounding style, while new algorithms and sections
-  follow the Modern style.
+  rather than perpetuating them. New algorithms and sections follow the Modern style; a single
+  step added to a Legacy algorithm follows the surrounding style. Don't report Legacy forms in
+  text the change didn't rewrite: modernizing a region is one question
+  ([`modernize.md`](modernize.md)).
 - Substantial cleanup of touched text goes in its own `Editorial:` commit before the behavioral
   one; never mix editorial cleanup with behavior changes in one commit.
 

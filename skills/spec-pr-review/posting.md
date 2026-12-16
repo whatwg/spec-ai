@@ -36,6 +36,9 @@ run them. A "no" to your question isn't a block: offer nothing.
   commits to <PR branch>?`, offering a separate PR as the alternative.
 - **Someone else's PR, otherwise**: offer to push the commits to the user's fork and open a
   separate PR.
+- **A modernization PR** ([`modernize.md`](modernize.md)): a new branch
+  `<prefix>modernize-<region id>` in the spec repo if the user can push there, else on their
+  fork.
 - A wpt PR goes by the same cases, with write access to wpt in place of the spec repo.
 - **Proposal and prototype branches**: only to the user's fork, never to the spec's or wpt's own
   repo, even if the user can push there; only when a comment links their commits. When
