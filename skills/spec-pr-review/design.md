@@ -64,6 +64,8 @@ the `check_wpt_coverage.py` output where the format file lists it.
     blocks it and ask before using a substitute. If you can't use `./wpt run`, load the files in
     the browsers and say so; a hand-written page checks a finding but doesn't replace running
     the tests.
+  - Check a claim that wpt can't test something like any other finding, trying the usual ways
+    to reach the state (`test_driver`, popups, iframes) before writing it.
   - What to check, coverage and correctness, is in `spec-review`'s `design/wpt.md`. Missing
     tests it calls optional go in the briefing as optional, not as test issues.
 - **Cross-spec contracts**: parameters, polarities, sentinels, and anchors agree with companion
@@ -117,9 +119,10 @@ Then:
     the call sites, and the tests in browsers. If an option needs substantial new spec text
     (e.g. a layout model), describe it instead and offer to prototype it.
   - Record what prototyping revealed, and revise or drop options that fall apart, saying why.
-  - For each option, give the tradeoffs: compat, implementer cost, consistency with the
-    platform, ergonomics for authors, spec complexity. Don't recommend one, except in "fix all"
-    mode ([`decisions.md`](decisions.md)) or when asked, labeled as yours.
+  - For each option, give the tradeoffs: compat (which tested browsers already behave that
+    way, named with their channel), implementer cost, consistency with the platform, ergonomics
+    for authors, spec complexity. Don't recommend one, except in "fix all" mode
+    ([`decisions.md`](decisions.md)) or when asked, labeled as yours.
 - **Test issue** (`T<N>`): missing tests, wrong assertions, or test-correctness problems (harness
   error, timeout, inability to fail without the feature) whose fix lands in wpt without changing
   the spec. Write the fix as one commit on its own proposal branch (`t<N>`), or, if there are
