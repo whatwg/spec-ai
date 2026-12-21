@@ -74,9 +74,10 @@ outcome. Topic files in `design/` add checks for specific areas.
 
 ## Compat
 
-When the change alters web-exposed behavior, check what engines do (`browser-source` if
-available) and whether existing tests expect the old behavior; a change engines agree against
-needs a stated reason.
+When the change alters existing web-exposed behavior, consider what existing content relies on.
+Check what engines do (`browser-source` if available), which hints at that but doesn't show it,
+and whether existing tests expect the old behavior; a change engines agree against needs a
+stated reason.
 
 ## Scope of findings
 
