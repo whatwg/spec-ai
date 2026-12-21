@@ -136,6 +136,8 @@ tokens. The editorial pass and follow-up reviews are smaller.
   request changes. Nothing enforces that beyond your agent's own permission prompts, so keep
   those on for `git push` and `gh`. If your setup doesn't let it push or post (permission
   rules, a read-only token), it gives you the commands to run yourself.
+- When a PR is ready except for your approval and you can merge it, the agent tells you to approve
+  and merge it and its wpt PR in the GitHub UI.
 - When a public review shows something the skill got wrong, the agent may offer a PR to improve
   it. Say "don't ask again" to turn that off.
 

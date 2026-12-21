@@ -79,13 +79,19 @@ design first, editorial once the design is settled.
 3. After each step, go back to 2 in the same run. Stop when no step applies or the user's
    decisions are needed, and list who each remaining item waits on. Items the user left open or
    chose not to apply this run wait on the user; items applied but awaiting others' confirmation
-   wait on no one. If no step applied, say there's nothing to do.
+   wait on no one. If no step applied, say there's nothing to do. If only an approving review is
+   missing (nothing waits on anyone, editorial review done, checks pass) and the user is a decider
+   with write access, tell them to approve and merge the PR, and its wpt PR, in the GitHub UI; never
+   do either yourself.
 4. Wait until every agent and test run you started has reported and its findings are verified;
    check their status rather than relying on a notification. A briefing written before then
    says what's still running and isn't final. Then finish ([`git.md`](git.md) §Finish), report,
    and offer pushes and posts ([`posting.md`](posting.md)). When stopping for the user's
    decisions, offer the post after they reply, even if they leave everything open; what they
    leave open is posted as open questions or not-applied fixes.
+5. When reviewing several PRs in turn, before starting the next, sync each earlier one that's
+   still open, with its wpt PR ([`state.md`](state.md) §Sync), and run the flow on any with new
+   commits, comments, or reviews.
 
 Overrides: "design only" or "spec design review" (no editorial phase); "editorial only" or "spec
 editorial review" (skip the design steps and say which items are still open); "editorial first"
