@@ -132,11 +132,12 @@ tokens. The editorial pass and follow-up reviews are smaller.
   the only code from the PR it runs is the tests. That lowers the risk; it doesn't remove it. It
   asks before running changed files that aren't tests, since `./wpt run` executes them on your
   machine.
-- The skill tells the agent to ask before each push and post, and never to approve a PR or request
-  changes. When a PR is ready except for your approval and you can merge it, it tells you to approve
-  and merge it and its wpt PR in the GitHub UI. Nothing enforces that beyond your agent's own
-  permission prompts, so keep those on for `git push` and `gh`. If your setup doesn't let it push or
-  post (permission rules, a read-only token), it gives you the commands to run yourself.
+- The skill tells the agent to ask before each push and post, and never to approve a PR or
+  request changes. Nothing enforces that beyond your agent's own permission prompts, so keep
+  those on for `git push` and `gh`. If your setup doesn't let it push or post (permission
+  rules, a read-only token), it gives you the commands to run yourself.
+- When a PR is ready except for your approval and you can merge it, the agent tells you to approve
+  and merge it and its wpt PR in the GitHub UI.
 - When a public review shows something the skill got wrong, the agent may offer a PR to improve
   it. Say "don't ask again" to turn that off.
 
