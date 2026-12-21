@@ -119,7 +119,7 @@ Steer along the way if its choices aren't what you want.
 - Optionally, skills it uses when they're installed:
   [`web-archeologist`](https://github.com/noamr/web-archeologist) for why existing text is the
   way it is, [`spec-trace`](https://github.com/jnjaeschke/webspec-index) for tracing spec
-  algorithms, and [`browser-source`](https://github.com/zcorpan/web-platform-skills) for engine
+  algorithms, and [`browser-source`](https://github.com/zcorpan-ai/web-platform-skills) for engine
   code.
 
 A design review runs several agents and the tests, so it takes a while and uses a fair amount of
