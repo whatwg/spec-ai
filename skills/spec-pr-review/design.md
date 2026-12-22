@@ -64,6 +64,8 @@ the `check_wpt_coverage.py` output where the format file lists it.
     blocks it and ask before using a substitute. If you can't use `./wpt run`, load the files in
     the browsers and say so; a hand-written page checks a finding but doesn't replace running
     the tests.
+  - Check a claim that wpt can't test something like any other finding, trying the usual ways
+    to reach the state (`test_driver`, popups, iframes) before writing it.
   - What to check, coverage and correctness, is in `spec-review`'s `design/wpt.md`. Missing
     tests it calls optional go in the briefing as optional, not as test issues.
 - **Cross-spec contracts**: parameters, polarities, sentinels, and anchors agree with companion
@@ -120,6 +122,13 @@ Then:
   - For each option, give the tradeoffs: compat, implementer cost, consistency with the
     platform, ergonomics for authors, spec complexity. Don't recommend one, except in "fix all"
     mode ([`decisions.md`](decisions.md)) or when asked, labeled as yours.
+  - Compat is what existing web content expects. What browsers do only hints at that: say what
+    the evidence is (usage data, site breakage, bug reports), or call it a guess.
+  - Separately, if browsers already implement what the question is about, say for each option
+    which of them match it, exactly or roughly (and what differs), or that none do. Test them
+    (name the channel) or read their source, and say which.
+  - For a new feature, leave out browser matches, and compat too unless an option could affect
+    existing content (e.g. a new name that clashes with one pages use).
 - **Test issue** (`T<N>`): missing tests, wrong assertions, or test-correctness problems (harness
   error, timeout, inability to fail without the feature) whose fix lands in wpt without changing
   the spec. Write the fix as one commit on its own proposal branch (`t<N>`), or, if there are
@@ -139,8 +148,8 @@ Report in chat. This is for the user; a posted comment is much shorter
 - The scope, and `Reviewed at <spec sha> on <base sha>, wpt <sha> on <wpt base sha>`.
 - The behavior delta list, briefly.
 - Each new or still-open item: its ID, who raised it, the problem with its concrete case, and
-  the proposed commit, or the options with tradeoffs, prototype branches, and what prototyping
-  revealed.
+  the proposed commit, or the options with tradeoffs, browser matches, prototype branches, and
+  what prototyping revealed.
 - Concerns and findings that didn't hold (with why), and concerns already addressed, one line
   each.
 - Decided, declined, deferred, and moved items, with where each is recorded, and approvals

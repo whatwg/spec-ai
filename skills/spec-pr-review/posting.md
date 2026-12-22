@@ -127,8 +127,8 @@ thread link the comments that raised them. For each item:
   - "Kept as is", "Declined", or "Dropped", with the reason in one sentence; `Deferred to
     #<N>`; `Moved to #<N> Q<M>`;
   - for a question: the question and one bullet per option, led by its letter (`- a. Keep as
-    is: …`), with tradeoffs and prototype links, then the evidence in one `<details>` after the
-    options.
+    is: …`), with tradeoffs, the browsers that match it where [`design.md`](design.md) §5 asks
+    for them, and prototype links, then the evidence in one `<details>` after the options.
 
 Also:
 
