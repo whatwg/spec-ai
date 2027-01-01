@@ -122,8 +122,9 @@ class AlgorithmAnalyzer:
                 ))
 
     def check_algorithm_block(self, filename: str, block_start_line: int, block_text: str):
-        # Extract declared parameters from the algorithm preamble (before the first <ol>)
-        preamble_match = re.search(r'^(.*?)<ol', block_text, re.DOTALL | re.IGNORECASE)
+        # Extract declared parameters from the algorithm preamble (before the first <ol>, or a
+        # <dl class="switch">, whose cases can hold steps without an <ol>)
+        preamble_match = re.search(r'^(.*?)<(?:ol\b|dl\b[^>]*\bclass=["\']?switch\b)', block_text, re.DOTALL | re.IGNORECASE)
         preamble = preamble_match.group(1) if preamble_match else block_text.split('\n')[0]
 
         # Parameters passed to algorithm are pre-declared
