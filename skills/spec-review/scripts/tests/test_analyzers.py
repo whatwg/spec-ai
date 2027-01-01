@@ -138,6 +138,28 @@ class AlgorithmsBikeshedTest(unittest.TestCase):
 
 
 class AlgorithmsWattsiTest(unittest.TestCase):
+    def test_switch_cases_without_ol(self):
+        # Variables in a switch's cases aren't parameters, even before the first <ol>.
+        src = """\
+            <div algorithm>
+            <p>To <dfn>foo</dfn> given <var>input</var>:</p>
+            <dl class="switch">
+             <dt>A</dt>
+             <dd>
+              <p>Let <var>target</var> be 1.</p>
+              <p>Return <var>target</var>.</p>
+             </dd>
+             <dt>B</dt>
+             <dd>
+              <p>Let <var>input</var> be 2.</p>
+              <ol>
+               <li><p>Return <var>input</var>.</p></li>
+              </ol>
+             </dd>
+            </dl>
+            </div>"""
+        self.assertEqual(algo_rules(src, "wattsi"), [("ALGO-DUPLICATE-LET", 11)])
+
     def test_rules(self):
         src = """\
             <div algorithm>

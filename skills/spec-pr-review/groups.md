@@ -3,6 +3,7 @@
 ## Relationships
 
 - *Dependency*: must land first. Signs: the PR's base branch is another open PR's head branch;
+  its commits include another open PR's (also when both target the default branch);
   `BaseRefChangedEvent` or `BaseRefForcePushedEvent` in its timeline; "depends on", "based on
   #N", or "must land first" in a description; links to anchors that exist only in another open
   PR's preview.

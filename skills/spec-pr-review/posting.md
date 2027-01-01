@@ -156,8 +156,8 @@ Also:
   praise. Address the people on the PR and ask; don't instruct the author.
 - End with the "Reviewed at" line, collapsed, as in the template below: spec SHAs bare and
   full, wpt commits linked with their 7-character SHA as text. One `web-platform-tests/wpt#<N>
-  at … on …` per open wpt PR, with its head and base; none if there are no tests. Keep its
-  blank line:
+  at … on …` per open wpt PR, with its head and base (the merge base, as for the spec, not
+  `master`'s tip); none if there are no tests. Keep its blank line:
 
   ```
   <details><summary>Reviewed commits</summary>
