@@ -40,16 +40,19 @@ exists.
 
 ## Rounds
 
-At most 3. Each round:
+At most 3. If the whole change is a few lines and adds or reorders no steps, do steps 1 and 3's
+agent work yourself; the scripts, tests, lint, and build still run. Each round:
 
 1. **Review.** Fresh reviewers get the diff against the base, the commit messages, the
    stale-text scope, and the editorial checklists. They report editorial issues only, and list
    anything possibly normative separately. After the first round, review only the editorial
    commits since the previous round.
-2. **Fix.** Make a few commits grouped by kind (e.g. markup, prose, IDL formatting, stale
-   notes, test style). Each message says what it fixes; spec commits are prefixed `Editorial: `.
-   Run `specfmt` where the repo uses it; on someone else's PR, with `--base-branch <the head
-   you built on>`, so only your lines reflow.
+2. **Fix.** Before applying a finding that rests on how the spec usually writes something ("this
+   form appears nowhere else"), `git grep` the commit under review for it. Make a few commits
+   grouped by kind (e.g. markup, prose, IDL formatting, stale notes, test style). Each message
+   says what it fixes; spec commits are prefixed `Editorial: `. Run `specfmt` where the repo uses
+   it; on someone else's PR, with `--base-branch <the head you built on>`, so only your lines
+   reflow.
 3. **Verify against B.**
    - In the spec checkout, run `spec-review`'s `scripts/check_normative_invariants.py spec B
      HEAD`. Show that each reported difference is editorial.

@@ -1,12 +1,13 @@
 ---
 name: spec-pr-review
 description: >-
-  Use when asked for a spec review of a change to a WHATWG specification, as a spec PR (e.g.
-  whatwg/html#123), a stack or group of related spec PRs, or a local spec branch before a PR
-  exists, together with its web-platform-tests changes. Works out from the PR thread, commits, and
-  conversation whether the change needs a design review (normative behavior, with prototyped
-  options for humans to decide), decisions applied, or an editorial review and fix pass verified
-  not to change normative behavior. Also modernizes a spec section as its own editorial PR.
+  Use when asked for a spec review of a change to a WHATWG specification, or a W3C one it
+  depends on, as a spec PR (e.g. whatwg/html#123), a stack or group of related spec PRs, or a
+  local spec branch before a PR exists, together with its web-platform-tests changes. Works out
+  from the PR thread, commits, and conversation whether the change needs a design review
+  (normative behavior, with prototyped options for humans to decide), decisions applied, or an
+  editorial review and fix pass verified not to change normative behavior. Also modernizes a spec
+  section as its own editorial PR.
   Triggers on "spec review", "review this spec PR", "review the spec change", "spec design
   review", "spec editorial review", "editorial first", "modernize first", "modernize this
   section". Not on a bare "review", and not for reviewing anything that isn't a spec change.

@@ -56,7 +56,8 @@ this change" puts the region in the editorial phase's scope ([`editorial.md`](ed
   same round what describes it: notes and author-facing summaries, the commit message, and the
   wpt change, so none describes the old behavior.
 - Have one fresh agent check the applied commits against the delta list (reporting only problems
-  the commits introduce or leave unfixed), and rerun the affected tests. Fix problems in your own
-  commits with fixups ([`git.md`](git.md)); anything that needs a decision is a new item.
+  the commits introduce or leave unfixed), or check them yourself if they're a few lines in all
+  and add or reorder no steps, and rerun the affected tests. Fix problems in your own commits
+  with fixups ([`git.md`](git.md)); anything that needs a decision is a new item.
 - Update the ledger, then continue with the flow in [`SKILL.md`](SKILL.md) in the same run;
   that's the editorial phase once nothing holds it back.

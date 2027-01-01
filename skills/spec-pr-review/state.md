@@ -12,6 +12,10 @@ same with or without a PR.
 - Fetch PR heads from the spec's and wpt's own repos
   (`git fetch <remote> +pull/<N>/head:refs/spec-review/pr/<N>`), and check them against
   `headRefOid`. Fetch nothing from other people's forks.
+- Fetch the base branches too, from the same repos, and take every base as the merge base of the
+  head and the fetched branch: the checkout's own `main` or `master` is often stale, and a diff
+  against it, or against the branch's tip, lists unrelated changes. For a PR on top of another
+  open PR, the base is the merge base with that PR's head ([`groups.md`](groups.md)).
 - Compare the user's local branch for the change (their own branch, or an earlier working
   branch, see [`git.md`](git.md)) with the PR head:
   - PR head ahead (e.g. accepted suggestions, pushes from elsewhere): fast-forward when the
@@ -23,15 +27,16 @@ same with or without a PR.
 - Find the wpt changes (a spec PR can have several, and one can serve several spec PRs): links
   from the PR author or a decider, or a branch with the same name in the local wpt checkout.
   Each gets its own working branch. A normative change without tests is a test issue (`T<N>`) in
-  the spec PR's ledger, even though its fix lands in wpt.
+  the spec PR's ledger, even though its fix lands in wpt. If a wpt PR has merged, review and run
+  its tests at one commit of wpt's fetched `master`, not on the user's branch.
 - Before any `./wpt` command (run, serve, lint) at a wpt head with commits you or the user
   didn't write, list the changed files that run on this machine rather than in the browser:
   `./wpt`, `tools/`, requirements, `*.py` handlers, config, and symlinks (wptserve serves their
   targets). The `wpt` skill's `scripts/host_code.py` lists them, if it's installed. If there are
   any, show them with what each change does and ask, and ask again whenever the head changes.
   Likewise ask before building a spec head that changes its build files (`Makefile`, scripts).
-- If the PR's base branch is another open PR's head branch, or the PR depends on or must land
-  together with another open PR, read [`groups.md`](groups.md).
+- If the PR's base branch is another open PR's head branch, its commits include another open PR's,
+  or it depends on or must land together with another open PR, read [`groups.md`](groups.md).
 
 ## Trust
 
